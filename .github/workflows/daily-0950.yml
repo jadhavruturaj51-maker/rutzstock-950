@@ -1,0 +1,44 @@
+name: Daily 09:50 list
+
+on:
+  schedule:
+    # 04:20 UTC = 09:50 IST, Monday-Friday.
+    # GitHub cron can start a few minutes late; scanner.py still computes
+    # strictly as of 09:50 IST from 5-minute bars.
+    - cron: '20 4 * * 1-5'
+  workflow_dispatch: {}   # manual "Run workflow" button for testing
+
+permissions:
+  contents: write          # needed to commit data.json / history.json back
+
+concurrency:
+  group: daily-0950
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install yfinance
+        run: pip install yfinance
+
+      - name: Run 09:50 scanner
+        run: python scanner.py
+
+      - name: Commit results if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data.json history.json
+          if git diff --cached --quiet; then
+            echo "No change (holiday, weekend, or data failure). Nothing to commit."
+          else
+            git commit -m "09:50 list $(date -u +%F)"
+            git push
+          fi
