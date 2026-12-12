@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rutz criteria — 9:50 list</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.png">
+<meta name="theme-color" content="#0b1220">
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+         background:#0b1220; color:#e8e4d8; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 20px 14px 40px; }
+  h1 { font-size: 1.35rem; color:#d4af37; margin: 6px 0 4px; }
+  h2 { font-size: 1.05rem; color:#d4af37; margin: 28px 0 8px; }
+  .snapshot { color:#9aa3b2; font-size:.85rem; margin-bottom: 6px; }
+  .status { font-weight:600; }
+  .pick { color:#7bd88a; } .notrade { color:#e0a458; }
+  table { width:100%; border-collapse: collapse; font-size:.92rem; }
+  th { text-align:left; color:#9aa3b2; font-weight:600; padding:8px 6px;
+       border-bottom:1px solid #26314a; }
+  td { padding:9px 6px; border-bottom:1px solid #1b2438; vertical-align:top; }
+  .stock { font-weight:700; }
+  .failed { color:#9aa3b2; font-size:.8rem; margin-top:2px; }
+  .long { color:#7bd88a; font-weight:600; }
+  .short { color:#e57373; font-weight:600; }
+  .levels { white-space:nowrap; font-size:.88rem; }
+  .scroll { overflow-x:auto; }
+  .disclaimer { margin-top:36px; color:#9aa3b2; font-size:.8rem; line-height:1.5; }
+  /* PIN lock */
+  #lock { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px; }
+  .card { background:#111a2e; border:1px solid #26314a; border-radius:16px;
+          padding:28px 24px; width:100%; max-width:340px; text-align:center; }
+  .card h1 { margin-top:0; }
+  .badge { color:#9aa3b2; font-size:.75rem; letter-spacing:.15em; }
+  input[type=password] { width:100%; padding:14px; font-size:1.3rem; text-align:center;
+    letter-spacing:.4em; border-radius:10px; border:1px solid #26314a;
+    background:#0b1220; color:#e8e4d8; margin:16px 0 12px; }
+  button { width:100%; padding:14px; font-size:1rem; font-weight:700; border:0;
+    border-radius:10px; background:#d4af37; color:#0b1220; cursor:pointer; }
+  #pinError { color:#e57373; min-height:1.2em; font-size:.9rem; margin-top:10px; }
+  .hidden { display:none !important; }
+</style>
+</head>
+<body>
+
+<div id="lock">
+  <div class="card">
+    <div class="badge">PRIVATE</div>
+    <h1>Rutz criteria</h1>
+    <div>Enter PIN</div>
+    <input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="12">
+    <button id="unlock">Unlock</button>
+    <div id="pinError"></div>
+  </div>
+</div>
+
+<div id="app" class="wrap hidden">
+  <h1>Rutz criteria — 9:50 list</h1>
+  <div class="snapshot" id="snapshot">Loading…</div>
+
+  <h2>Today / latest run</h2>
+  <div class="status" id="todayStatus"></div>
+  <div class="scroll"><table>
+    <thead><tr><th>STOCK</th><th>SIDE</th><th>MOVE</th><th>PASSED</th><th>REF LEVELS</th></tr></thead>
+    <tbody id="todayBody"></tbody>
+  </table></div>
+
+  <h2>History — past lists</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>DATE</th><th>STOCK</th><th>SIDE</th><th>PASSED</th><th>DAY</th></tr></thead>
+    <tbody id="historyBody"></tbody>
+  </table></div>
+
+  <p class="disclaimer">own risk, not advice. This scan is for information only;
+  the decisions and the losses are yours. Reference levels only (entry = 09:50
+  price, SL 1%, T1 2%). Paper-test first; no result is guaranteed.</p>
+</div>
+
+<script>
+// ============================================================
+// CHANGE THIS PIN before publishing. It is only a screen lock:
+// anyone who views the page source of a public repo can read it.
+// ============================================================
+const PIN = "000000";
+
+const $ = id => document.getElementById(id);
+
+function fmtMove(m) { return (m > 0 ? "+" : "") + Number(m).toFixed(2) + "%"; }
+function sideCell(side) {
+  return '<span class="' + (side === "LONG" ? "long" : "short") + '">' + side + "</span>";
+}
+
+function renderToday(data) {
+  $("snapshot").textContent =
+    "Data snapshot: " + (data.snapshot || data.date) +
+    " · scanned " + (data.scanned_count ?? "?") + " F&O stocks as of 09:50 IST";
+  const isPick = data.status === "pick";
+  $("todayStatus").innerHTML = data.date + " — " +
+    (isPick ? '<span class="pick">PICK</span>'
+            : '<span class="notrade">no_trade (no stock passed all checks)</span>');
+  $("todayBody").innerHTML = (data.picks || []).map(p =>
+    "<tr><td><span class='stock'>" + p.stock + "</span>" +
+      (p.failed && p.failed.length
+        ? "<div class='failed'>failed: " + p.failed.join(", ") + "</div>" : "") +
+    "</td><td>" + sideCell(p.side) + "</td>" +
+    "<td>" + fmtMove(p.move_pct) + "</td>" +
+    "<td>" + p.passed + "/" + p.total_checks + "</td>" +
+    "<td class='levels'>entry " + p.entry + " · SL " + p.sl + " · T1 " + p.t1 + "</td></tr>"
+  ).join("");
+}
+
+function renderHistory(hist) {
+  const days = (hist.days || []).slice().sort((a, b) => b.date.localeCompare(a.date));
+  let html = "";
+  for (const day of days) {
+    const label = day.status === "pick"
+      ? '<span class="pick">PICK</span>' : '<span class="notrade">no pick</span>';
+    for (const p of day.picks || []) {
+      html += "<tr><td>" + day.date + "</td>" +
+        "<td><span class='stock'>" + p.stock + "</span></td>" +
+        "<td>" + sideCell(p.side) + "</td>" +
+        "<td>" + p.passed + "/" + p.total_checks + "</td>" +
+        "<td>" + label + "</td></tr>";
+    }
+  }
+  $("historyBody").innerHTML = html || "<tr><td colspan='5'>No history yet.</td></tr>";
+}
+
+async function loadData() {
+  const bust = "?t=" + Date.now();
+  try {
+    const data = await (await fetch("data.json" + bust)).json();
+    renderToday(data);
+  } catch (e) {
+    $("snapshot").textContent = "No data yet — first run pending.";
+  }
+  try {
+    const hist = await (await fetch("history.json" + bust)).json();
+    renderHistory(hist);
+  } catch (e) { /* history optional */ }
+}
+
+function unlock() {
+  if ($("pin").value === PIN) {
+    sessionStorage.setItem("rutz_unlocked", "1");
+    $("lock").classList.add("hidden");
+    $("app").classList.remove("hidden");
+    loadData();
+  } else {
+    $("pinError").textContent = "Wrong PIN";
+    $("pin").value = "";
+  }
+}
+$("unlock").addEventListener("click", unlock);
+$("pin").addEventListener("keydown", e => { if (e.key === "Enter") unlock(); });
+if (sessionStorage.getItem("rutz_unlocked") === "1") {
+  $("lock").classList.add("hidden");
+  $("app").classList.remove("hidden");
+  loadData();
+}
+</script>
+</body>
+</html>

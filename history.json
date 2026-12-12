@@ -1,0 +1,58 @@
+{
+  "days": [
+    {
+      "date": "2026-12-11",
+      "status": "no_trade",
+      "picks": [
+        {
+          "stock": "CDSL",
+          "side": "SHORT",
+          "move_pct": -3.9,
+          "passed": 11,
+          "total_checks": 13,
+          "failed": [
+            "move under 2.5%",
+            "RSI zone"
+          ],
+          "entry": 1372.8,
+          "sl": 1386.53,
+          "t1": 1345.34,
+          "is_pick": false,
+          "rank": 1
+        },
+        {
+          "stock": "MARICO",
+          "side": "LONG",
+          "move_pct": 1.41,
+          "passed": 11,
+          "total_checks": 13,
+          "failed": [
+            "volume surge",
+            "gap agrees"
+          ],
+          "entry": 945.4,
+          "sl": 935.95,
+          "t1": 964.31,
+          "is_pick": false,
+          "rank": 2
+        },
+        {
+          "stock": "GODREJCP",
+          "side": "LONG",
+          "move_pct": 1.27,
+          "passed": 11,
+          "total_checks": 13,
+          "failed": [
+            "gap agrees",
+            "RSI zone"
+          ],
+          "entry": 903.65,
+          "sl": 894.61,
+          "t1": 921.72,
+          "is_pick": false,
+          "rank": 3
+        }
+      ]
+    }
+  ]
+}
