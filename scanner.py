@@ -2,10 +2,12 @@
 """
 Rutz criteria - 09:50 list scanner.
 
-Runs on GitHub Actions at 04:20 UTC (09:50 IST) on weekdays, but computes
+Runs on GitHub Actions on weekdays: primary cron 04:15 UTC (09:45 IST)
+starts early and waits until 09:51 IST before fetching, backup cron
+04:22 UTC (09:52 IST) covers a delayed/dropped primary. It computes
 strictly "as of 09:50 IST" from 5-minute bars (bars starting 09:15..09:45;
 the 09:45 bar's close is the 09:50 price). A late run therefore still uses
-09:50 data.
+09:50 data. If today's list is already published, a run exits as a no-op.
 
 For every F&O stock it decides a side (LONG if up vs previous close, SHORT
 if down), runs 13 checks using only data available by 09:50, ranks by checks
@@ -329,6 +331,41 @@ def build_day(data, date_str):
     }
 
 
+def already_published(out_dir, today_str):
+    """True if data.json already holds today's completed list.
+
+    Makes the 09:52 backup trigger a no-op when the 09:45 primary run
+    already published. Requires both the list date and the snapshot date
+    to be today, so a stale seed file never blocks a real run.
+    """
+    path = os.path.join(out_dir, "data.json")
+    if not os.path.exists(path):
+        return False
+    try:
+        with open(path) as f:
+            existing = json.load(f)
+    except (ValueError, OSError):
+        return False
+    snapshot_date = str(existing.get("snapshot", ""))[:10]
+    return (existing.get("date") == today_str
+            and snapshot_date == today_str
+            and existing.get("status") in ("pick", "no_trade"))
+
+
+def wait_until_0951(now_ist):
+    """Sleep until 09:51 IST (max 10 min) so an early cron start still
+    computes strictly as of 09:50. Weekdays only; caller checks that."""
+    target = now_ist.replace(hour=9, minute=51, second=0, microsecond=0)
+    wait_s = (target - now_ist).total_seconds()
+    if wait_s <= 0:
+        return
+    wait_s = min(wait_s, 600)  # cap: never sleep more than 10 minutes
+    print(f"Early start {now_ist.strftime('%H:%M:%S IST')}: waiting "
+          f"{wait_s:.0f}s until 09:51 IST before fetching...")
+    time.sleep(wait_s)
+    print(f"Woke at {datetime.now(IST).strftime('%H:%M:%S IST')}, fetching.")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--date", help="YYYY-MM-DD (default: today IST)")
@@ -343,6 +380,13 @@ def main():
     if args.csv:
         data = load_csv(args.csv)
     else:
+        # Live mode only: backup trigger no-ops if today already published;
+        # early (09:45) primary waits until 09:51 so data is complete.
+        if is_today and already_published(args.out_dir, date_str):
+            print(f"{date_str} list already published; nothing to do.")
+            return 0
+        if is_today and now_ist.weekday() < 5:
+            wait_until_0951(now_ist)
         data = fetch_yahoo()
         # At 09:50 sharp the 09:45 bar may not be published yet for all
         # stocks. Wait and refetch a few times before giving up.
@@ -372,7 +416,7 @@ def main():
               "Keeping previous data.json/history.json unchanged.")
         return 0
 
-    snapshot = now_ist.strftime("%Y-%m-%d %H:%M IST")
+    snapshot = datetime.now(IST).strftime("%Y-%m-%d %H:%M IST")
     payload = {
         "date": date_str,
         "status": day["status"],

@@ -25,6 +25,8 @@
   .failed { color:#9aa3b2; font-size:.8rem; margin-top:2px; }
   .long { color:#7bd88a; font-weight:600; }
   .short { color:#e57373; font-weight:600; }
+  .win { color:#7bd88a; font-weight:600; }
+  .loss { color:#e57373; font-weight:600; }
   .levels { white-space:nowrap; font-size:.88rem; }
   .scroll { overflow-x:auto; }
   .disclaimer { margin-top:36px; color:#9aa3b2; font-size:.8rem; line-height:1.5; }
@@ -73,6 +75,15 @@
     <tbody id="historyBody"></tbody>
   </table></div>
 
+  <div id="backtestSection" class="hidden">
+    <h2>Backtest — last 1 month</h2>
+    <div class="snapshot" id="backtestSummary"></div>
+    <div class="scroll"><table>
+      <thead><tr><th>DATE</th><th>STOCK</th><th>SIDE</th><th>PASSED</th><th>RESULT%</th></tr></thead>
+      <tbody id="backtestBody"></tbody>
+    </table></div>
+  </div>
+
   <p class="disclaimer">own risk, not advice. This scan is for information only;
   the decisions and the losses are yours. Reference levels only (entry = 09:50
   price, SL 1%, T1 2%). Paper-test first; no result is guaranteed.</p>
@@ -83,7 +94,7 @@
 // CHANGE THIS PIN before publishing. It is only a screen lock:
 // anyone who views the page source of a public repo can read it.
 // ============================================================
-const PIN = "000000";
+const PIN = "212328";
 
 const $ = id => document.getElementById(id);
 
@@ -128,6 +139,30 @@ function renderHistory(hist) {
   $("historyBody").innerHTML = html || "<tr><td colspan='5'>No history yet.</td></tr>";
 }
 
+function renderBacktest(bt) {
+  const s = bt.summary || {};
+  $("backtestSummary").textContent =
+    bt.from + " to " + bt.to + " · " + s.days + " days · " +
+    s.pick_days + " pick days · win " + s.win_pct + "% · avg " +
+    fmtMove(s.avg_result_pct) + "/pick · " + s.note;
+  const days = (bt.days || []).slice().sort((a, b) => b.date.localeCompare(a.date));
+  let html = "";
+  for (const day of days) {
+    const dayLabel = day.date + (day.status === "pick"
+      ? ' <span class="pick">PICK</span>' : "");
+    for (const p of day.top3 || []) {
+      html += "<tr><td>" + dayLabel + "</td>" +
+        "<td><span class='stock'>" + p.stock + "</span></td>" +
+        "<td>" + sideCell(p.side) + "</td>" +
+        "<td>" + p.passed + "</td>" +
+        "<td class='" + (p.win ? "win" : "loss") + "'>" +
+          fmtMove(p.result_pct) + "</td></tr>";
+    }
+  }
+  $("backtestBody").innerHTML = html;
+  $("backtestSection").classList.remove("hidden");
+}
+
 async function loadData() {
   const bust = "?t=" + Date.now();
   try {
@@ -140,6 +175,10 @@ async function loadData() {
     const hist = await (await fetch("history.json" + bust)).json();
     renderHistory(hist);
   } catch (e) { /* history optional */ }
+  try {
+    const bt = await (await fetch("backtest.json" + bust)).json();
+    renderBacktest(bt);
+  } catch (e) { /* backtest optional — section stays hidden */ }
 }
 
 function unlock() {

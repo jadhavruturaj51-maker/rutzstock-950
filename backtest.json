@@ -1,0 +1,708 @@
+{
+  "generated_for": "last 1 month",
+  "from": "2026-11-12",
+  "to": "2026-12-11",
+  "summary": {
+    "days": 21,
+    "pick_days": 4,
+    "picks": 63,
+    "win_pct": 44.4,
+    "avg_result_pct": -0.148,
+    "note": "paper backtest, before costs, exit 15:15"
+  },
+  "days": [
+    {
+      "date": "2026-11-12",
+      "status": "no_trade",
+      "top3": [
+        {
+          "stock": "APLAPOLLO",
+          "side": "LONG",
+          "move_pct": 2.5,
+          "passed": "12/13",
+          "entry": 2252.9,
+          "result_pct": -0.93,
+          "win": false
+        },
+        {
+          "stock": "KEI",
+          "side": "LONG",
+          "move_pct": 4.43,
+          "passed": "11/13",
+          "entry": 4184.0,
+          "result_pct": -0.87,
+          "win": false
+        },
+        {
+          "stock": "KAYNES",
+          "side": "LONG",
+          "move_pct": 2.4,
+          "passed": "11/13",
+          "entry": 3463.2,
+          "result_pct": 0.31,
+          "win": true
+        }
+      ]
+    },
+    {
+      "date": "2026-11-13",
+      "status": "no_trade",
+      "top3": [
+        {
+          "stock": "LAURUSLABS",
+          "side": "LONG",
+          "move_pct": 1.73,
+          "passed": "11/13",
+          "entry": 2441.6,
+          "result_pct": -1.09,
+          "win": false
+        },
+        {
+          "stock": "OIL",
+          "side": "LONG",
+          "move_pct": 1.56,
+          "passed": "11/13",
+          "entry": 446.85,
+          "result_pct": -0.46,
+          "win": false
+        },
+        {
+          "stock": "DRREDDY",
+          "side": "LONG",
+          "move_pct": 0.92,
+          "passed": "11/13",
+          "entry": 1399.4,
+          "result_pct": -1.51,
+          "win": false
+        }
+      ]
+    },
+    {
+      "date": "2026-11-16",
+      "status": "no_trade",
+      "top3": [
+        {
+          "stock": "MAXHEALTH",
+          "side": "LONG",
+          "move_pct": 4.17,
+          "passed": "11/13",
+          "entry": 986.55,
+          "result_pct": 2.17,
+          "win": true
+        },
+        {
+          "stock": "APLAPOLLO",
+          "side": "LONG",
+          "move_pct": 2.27,
+          "passed": "11/13",
+          "entry": 2302.6,
+          "result_pct": -2.28,
+          "win": false
+        },
+        {
+          "stock": "ZOMATO",
+          "side": "LONG",
+          "move_pct": 1.86,
+          "passed": "11/13",
+          "entry": 370.4,
+          "result_pct": -0.13,
+          "win": false
+        }
+      ]
+    },
+    {
+      "date": "2026-11-17",
+      "status": "no_trade",
+      "top3": [
+        {
+          "stock": "PNB",
+          "side": "LONG",
+          "move_pct": 3.49,
+          "passed": "11/13",
+          "entry": 149.63,
+          "result_pct": 0.18,
+          "win": true
+        },
+        {
+          "stock": "UNIONBANK",
+          "side": "LONG",
+          "move_pct": 1.69,
+          "passed": "11/13",
+          "entry": 209.07,
+          "result_pct": -0.82,
+          "win": false
+        },
+        {
+          "stock": "M&M",
+          "side": "LONG",
+          "move_pct": 1.65,
+          "passed": "11/13",
+          "entry": 3394.0,
+          "result_pct": 0.38,
+          "win": true
+        }
+      ]
+    },
+    {
+      "date": "2026-11-18",
+      "status": "no_trade",
+      "top3": [
+        {
+          "stock": "MUTHOOTFIN",
+          "side": "SHORT",
+          "move_pct": -4.19,
+          "passed": "11/13",
+          "entry": 2633.7,
+          "result_pct": -0.24,
+          "win": false
+        },
+        {
+          "stock": "TITAN",
+          "side": "SHORT",
+          "move_pct": -2.31,
+          "passed": "11/13",
+          "entry": 4794.8,
+          "result_pct": 2.73,
+          "win": true
+        },
+        {
+          "stock": "PIIND",
+          "side": "SHORT",
+          "move_pct": -2.06,
+          "passed": "11/13",
+          "entry": 1637.5,
+          "result_pct": 1.06,
+          "win": true
+        }
+      ]
+    },
+    {
+      "date": "2026-11-19",
+      "status": "no_trade",
+      "top3": [
+        {
+          "stock": "IOC",
+          "side": "LONG",
+          "move_pct": 1.41,
+          "passed": "12/13",
+          "entry": 145.85,
+          "result_pct": 0.97,
+          "win": true
+        },
+        {
+          "stock": "APLAPOLLO",
+          "side": "LONG",
+          "move_pct": 1.12,
+          "passed": "12/13",
+          "entry": 2185.5,
+          "result_pct": -0.89,
+          "win": false
+        },
+        {
+          "stock": "IREDA",
+          "side": "LONG",
+          "move_pct": 5.17,
+          "passed": "11/13",
+          "entry": 125.99,
+          "result_pct": 3.54,
+          "win": true
+        }
+      ]
+    },
+    {
+      "date": "2026-11-20",
+      "status": "no_trade",
+      "top3": [
+        {
+          "stock": "APLAPOLLO",
+          "side": "SHORT",
+          "move_pct": -4.34,
+          "passed": "11/13",
+          "entry": 2054.7,
+          "result_pct": -2.45,
+          "win": false
+        },
+        {
+          "stock": "APOLLOHOSP",
+          "side": "LONG",
+          "move_pct": 3.86,
+          "passed": "11/13",
+          "entry": 9075.0,
+          "result_pct": 1.27,
+          "win": true
+        },
+        {
+          "stock": "PAYTM",
+          "side": "LONG",
+          "move_pct": 2.13,
+          "passed": "11/13",
+          "entry": 1762.6,
+          "result_pct": -1.92,
+          "win": false
+        }
+      ]
+    },
+    {
+      "date": "2026-11-23",
+      "status": "pick",
+      "top3": [
+        {
+          "stock": "COLPAL",
+          "side": "LONG",
+          "move_pct": 1.78,
+          "passed": "13/13",
+          "entry": 1791.4,
+          "result_pct": -1.31,
+          "win": false
+        },
+        {
+          "stock": "SRF",
+          "side": "LONG",
+          "move_pct": 0.84,
+          "passed": "12/13",
+          "entry": 2535.9,
+          "result_pct": -1.39,
+          "win": false
+        },
+        {
+          "stock": "TATASTEEL",
+          "side": "SHORT",
+          "move_pct": -5.19,
+          "passed": "11/13",
+          "entry": 168.77,
+          "result_pct": 3.48,
+          "win": true
+        }
+      ]
+    },
+    {
+      "date": "2026-11-25",
+      "status": "pick",
+      "top3": [
+        {
+          "stock": "ZOMATO",
+          "side": "LONG",
+          "move_pct": 2.28,
+          "passed": "13/13",
+          "entry": 370.35,
+          "result_pct": 0.78,
+          "win": true
+        },
+        {
+          "stock": "BAJAJFINSV",
+          "side": "LONG",
+          "move_pct": 2.2,
+          "passed": "12/13",
+          "entry": 1921.5,
+          "result_pct": 0.02,
+          "win": true
+        },
+        {
+          "stock": "CIPLA",
+          "side": "LONG",
+          "move_pct": 1.66,
+          "passed": "12/13",
+          "entry": 1423.2,
+          "result_pct": 0.66,
+          "win": true
+        }
+      ]
+    },
+    {
+      "date": "2026-11-26",
+      "status": "no_trade",
+      "top3": [
+        {
+          "stock": "MARUTI",
+          "side": "SHORT",
+          "move_pct": -1.73,
+          "passed": "12/13",
+          "entry": 13955.0,
+          "result_pct": -0.79,
+          "win": false
+        },
+        {
+          "stock": "ASTRAL",
+          "side": "LONG",
+          "move_pct": 3.23,
+          "passed": "11/13",
+          "entry": 1286.5,
+          "result_pct": -2.13,
+          "win": false
+        },
+        {
+          "stock": "CAMS",
+          "side": "LONG",
+          "move_pct": 2.38,
+          "passed": "11/13",
+          "entry": 734.6,
+          "result_pct": 0.78,
+          "win": true
+        }
+      ]
+    },
+    {
+      "date": "2026-11-27",
+      "status": "pick",
+      "top3": [
+        {
+          "stock": "GODREJCP",
+          "side": "SHORT",
+          "move_pct": -1.99,
+          "passed": "13/13",
+          "entry": 928.6,
+          "result_pct": 1.02,
+          "win": true
+        },
+        {
+          "stock": "NTPC",
+          "side": "LONG",
+          "move_pct": 1.3,
+          "passed": "12/13",
+          "entry": 324.4,
+          "result_pct": -1.91,
+          "win": false
+        },
+        {
+          "stock": "INDIGO",
+          "side": "LONG",
+          "move_pct": 1.05,
+          "passed": "12/13",
+          "entry": 5684.0,
+          "result_pct": -0.69,
+          "win": false
+        }
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "status": "no_trade",
+      "top3": [
+        {
+          "stock": "OBEROIRLTY",
+          "side": "LONG",
+          "move_pct": 3.37,
+          "passed": "12/13",
+          "entry": 1952.9,
+          "result_pct": 0.25,
+          "win": true
+        },
+        {
+          "stock": "DMART",
+          "side": "LONG",
+          "move_pct": 1.47,
+          "passed": "12/13",
+          "entry": 3593.3,
+          "result_pct": 0.21,
+          "win": true
+        },
+        {
+          "stock": "BOSCHLTD",
+          "side": "LONG",
+          "move_pct": 2.85,
+          "passed": "11/13",
+          "entry": 50570.0,
+          "result_pct": 3.72,
+          "win": true
+        }
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "status": "no_trade",
+      "top3": [
+        {
+          "stock": "GLENMARK",
+          "side": "LONG",
+          "move_pct": 2.79,
+          "passed": "12/13",
+          "entry": 2856.6,
+          "result_pct": 2.33,
+          "win": true
+        },
+        {
+          "stock": "MARICO",
+          "side": "LONG",
+          "move_pct": 2.39,
+          "passed": "12/13",
+          "entry": 937.55,
+          "result_pct": 0.25,
+          "win": true
+        },
+        {
+          "stock": "ONGC",
+          "side": "LONG",
+          "move_pct": 1.03,
+          "passed": "12/13",
+          "entry": 225.7,
+          "result_pct": -0.51,
+          "win": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "status": "no_trade",
+      "top3": [
+        {
+          "stock": "ASHOKLEY",
+          "side": "LONG",
+          "move_pct": 2.31,
+          "passed": "11/13",
+          "entry": 151.52,
+          "result_pct": -0.11,
+          "win": false
+        },
+        {
+          "stock": "KEI",
+          "side": "LONG",
+          "move_pct": 2.17,
+          "passed": "11/13",
+          "entry": 3837.1,
+          "result_pct": -1.75,
+          "win": false
+        },
+        {
+          "stock": "BRITANNIA",
+          "side": "SHORT",
+          "move_pct": -1.95,
+          "passed": "11/13",
+          "entry": 4910.0,
+          "result_pct": 0.79,
+          "win": true
+        }
+      ]
+    },
+    {
+      "date": "2026-12-03",
+      "status": "no_trade",
+      "top3": [
+        {
+          "stock": "PNB",
+          "side": "SHORT",
+          "move_pct": -1.98,
+          "passed": "12/13",
+          "entry": 146.87,
+          "result_pct": 1.14,
+          "win": true
+        },
+        {
+          "stock": "INDHOTEL",
+          "side": "SHORT",
+          "move_pct": -1.87,
+          "passed": "12/13",
+          "entry": 903.8,
+          "result_pct": 0.34,
+          "win": true
+        },
+        {
+          "stock": "HINDUNILVR",
+          "side": "SHORT",
+          "move_pct": -1.01,
+          "passed": "12/13",
+          "entry": 2128.5,
+          "result_pct": -1.44,
+          "win": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-04",
+      "status": "pick",
+      "top3": [
+        {
+          "stock": "IPCALAB",
+          "side": "LONG",
+          "move_pct": 2.31,
+          "passed": "13/13",
+          "entry": 1858.0,
+          "result_pct": -2.48,
+          "win": false
+        },
+        {
+          "stock": "DIVISLAB",
+          "side": "LONG",
+          "move_pct": 2.17,
+          "passed": "11/13",
+          "entry": 12874.0,
+          "result_pct": -0.5,
+          "win": false
+        },
+        {
+          "stock": "CHAMBLFERT",
+          "side": "SHORT",
+          "move_pct": -0.93,
+          "passed": "11/13",
+          "entry": 352.45,
+          "result_pct": -0.31,
+          "win": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-07",
+      "status": "no_trade",
+      "top3": [
+        {
+          "stock": "HAVELLS",
+          "side": "SHORT",
+          "move_pct": -1.66,
+          "passed": "12/13",
+          "entry": 1106.8,
+          "result_pct": -0.2,
+          "win": false
+        },
+        {
+          "stock": "JSWSTEEL",
+          "side": "LONG",
+          "move_pct": 1.64,
+          "passed": "12/13",
+          "entry": 1325.0,
+          "result_pct": 1.31,
+          "win": true
+        },
+        {
+          "stock": "LTIM",
+          "side": "LONG",
+          "move_pct": 6.34,
+          "passed": "11/13",
+          "entry": 4531.0,
+          "result_pct": -1.15,
+          "win": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-08",
+      "status": "no_trade",
+      "top3": [
+        {
+          "stock": "COROMANDEL",
+          "side": "LONG",
+          "move_pct": 1.95,
+          "passed": "12/13",
+          "entry": 2013.9,
+          "result_pct": -1.47,
+          "win": false
+        },
+        {
+          "stock": "NESTLEIND",
+          "side": "LONG",
+          "move_pct": 1.06,
+          "passed": "12/13",
+          "entry": 1320.5,
+          "result_pct": -0.6,
+          "win": false
+        },
+        {
+          "stock": "CHOLAFIN",
+          "side": "LONG",
+          "move_pct": 3.73,
+          "passed": "11/13",
+          "entry": 1773.7,
+          "result_pct": -1.11,
+          "win": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "status": "no_trade",
+      "top3": [
+        {
+          "stock": "ZOMATO",
+          "side": "LONG",
+          "move_pct": 4.77,
+          "passed": "11/13",
+          "entry": 396.25,
+          "result_pct": 1.58,
+          "win": true
+        },
+        {
+          "stock": "COCHINSHIP",
+          "side": "LONG",
+          "move_pct": 3.13,
+          "passed": "11/13",
+          "entry": 1176.2,
+          "result_pct": -2.44,
+          "win": false
+        },
+        {
+          "stock": "MPHASIS",
+          "side": "LONG",
+          "move_pct": 2.49,
+          "passed": "11/13",
+          "entry": 2500.8,
+          "result_pct": 1.43,
+          "win": true
+        }
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "status": "no_trade",
+      "top3": [
+        {
+          "stock": "POWERGRID",
+          "side": "SHORT",
+          "move_pct": -1.55,
+          "passed": "12/13",
+          "entry": 263.25,
+          "result_pct": -1.03,
+          "win": false
+        },
+        {
+          "stock": "NMDC",
+          "side": "SHORT",
+          "move_pct": -1.14,
+          "passed": "12/13",
+          "entry": 66.78,
+          "result_pct": 0.39,
+          "win": true
+        },
+        {
+          "stock": "HAL",
+          "side": "LONG",
+          "move_pct": 4.11,
+          "passed": "11/13",
+          "entry": 5660.5,
+          "result_pct": -3.18,
+          "win": false
+        }
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "status": "no_trade",
+      "top3": [
+        {
+          "stock": "CDSL",
+          "side": "SHORT",
+          "move_pct": -3.9,
+          "passed": "11/13",
+          "entry": 1372.8,
+          "result_pct": -1.45,
+          "win": false
+        },
+        {
+          "stock": "MARICO",
+          "side": "LONG",
+          "move_pct": 1.41,
+          "passed": "11/13",
+          "entry": 945.4,
+          "result_pct": 0.01,
+          "win": true
+        },
+        {
+          "stock": "GODREJCP",
+          "side": "LONG",
+          "move_pct": 1.27,
+          "passed": "11/13",
+          "entry": 903.65,
+          "result_pct": -0.87,
+          "win": false
+        }
+      ]
+    }
+  ]
+}

@@ -5,8 +5,9 @@ No server, no cost, nobody has to press anything each morning.
 
 ## How it works
 
-1. **GitHub Actions** runs `scanner.py` every weekday at 04:20 UTC
-   (= 09:50 IST) — see `.github/workflows/daily-0950.yml`.
+1. **GitHub Actions** runs `scanner.py` every weekday — primary start
+   04:15 UTC (= 09:45 IST), backup start 04:22 UTC (= 09:52 IST) — see
+   `.github/workflows/daily-0950.yml` and "Timing" below.
 2. The scanner downloads 5-minute bars for ~197 NSE F&O stocks (Yahoo
    Finance via `yfinance`), decides LONG/SHORT by the move vs previous
    close, runs **13 checks** using only data available by 09:50, ranks by
@@ -21,6 +22,24 @@ No server, no cost, nobody has to press anything each morning.
 
 Reference levels only: entry = 09:50 price, SL 1% against, T1 2% in
 favour. Information only, not advice. Own risk. Paper-test first.
+
+## Timing
+
+The list must be visible by ~09:55 IST, so the workflow starts early:
+
+- **09:45 IST primary start** — the runner boots, installs dependencies
+  (pip cache makes this fast), and `scanner.py` waits until **09:51 IST**
+  before fetching, so the 09:50 data is complete. It then computes
+  strictly as of 09:50, commits `data.json`/`history.json` around
+  **09:52 IST**, and GitHub Pages typically serves the fresh list by
+  **~09:53–09:55 IST**.
+- **09:52 IST backup start** — if the primary was delayed or dropped,
+  this run publishes instead; if today's list is already published, it
+  exits immediately as a no-op.
+- **Honest note:** GitHub cron is best-effort. It can occasionally be
+  delayed beyond 09:55 (busy times, queued runs). Starting early plus
+  the backup makes that rare, but nobody can guarantee 09:55 on free
+  infrastructure. The list itself is always computed as of 09:50.
 
 ## The 13 checks
 
@@ -64,8 +83,11 @@ anyone can read the page source, so do not reuse an important PIN.
 ## Honest limits
 
 - **Cron can run late.** GitHub scheduled runs may start minutes late
-  (busy times). The scanner still computes as of 09:50 from 5-minute
-  bars, so the list is correct for 09:50 — it just appears late.
+  (busy times). Early primary start + 09:52 backup keep the list
+  visible by ~09:55 on normal days, but an occasional longer delay is
+  possible — see "Timing". The scanner still computes as of 09:50 from
+  5-minute bars, so the list is correct for 09:50 even if it appears
+  late.
 - **Yahoo data can fail.** Free data has no guarantee; the scanner
   retries, and on a holiday/data failure it keeps the previous list
   instead of overwriting it.
