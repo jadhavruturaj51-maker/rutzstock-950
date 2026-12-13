@@ -390,16 +390,25 @@ def main():
         data = fetch_yahoo()
         # At 09:50 sharp the 09:45 bar may not be published yet for all
         # stocks. Wait and refetch a few times before giving up.
-        if is_today:
-            for wait in range(8):
+        if is_today and now_ist.weekday() < 5:
+            # Hard deadline: Raj wants the list by 09:55. Retry in 30s
+            # steps, but never start another wait after 09:53:30, so the
+            # build + commit + Pages deploy still fit before 09:55.
+            deadline = now_ist.replace(hour=9, minute=53, second=30,
+                                       microsecond=0)
+            for wait in range(4):
                 have = sum(1 for s in TICKERS
                            if any(b["t"] == "09:45"
                                   for b in data.get(s, {}).get(date_str, [])))
                 print(f"09:45 bar coverage: {have}/{len(TICKERS)}")
                 if have >= 0.5 * len(TICKERS):
                     break
-                print("waiting 60s for Yahoo to publish morning bars...")
-                time.sleep(60)
+                if datetime.now(IST) >= deadline:
+                    print("09:53:30 deadline hit; publishing with "
+                          "available coverage to meet 09:55.")
+                    break
+                print("waiting 30s for Yahoo to publish morning bars...")
+                time.sleep(30)
                 data = fetch_yahoo()
 
     day = build_day(data, date_str)
