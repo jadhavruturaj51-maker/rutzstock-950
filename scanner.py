@@ -353,13 +353,13 @@ def already_published(out_dir, today_str):
 
 
 def wait_until_0951(now_ist):
-    """Sleep until 09:51 IST (max 10 min) so an early cron start still
+    """Sleep until 09:51 IST (max 20 min) so an early cron start still
     computes strictly as of 09:50. Weekdays only; caller checks that."""
     target = now_ist.replace(hour=9, minute=51, second=0, microsecond=0)
     wait_s = (target - now_ist).total_seconds()
     if wait_s <= 0:
         return
-    wait_s = min(wait_s, 600)  # cap: never sleep more than 10 minutes
+    wait_s = min(wait_s, 1200)  # cap: never sleep more than 20 minutes
     print(f"Early start {now_ist.strftime('%H:%M:%S IST')}: waiting "
           f"{wait_s:.0f}s until 09:51 IST before fetching...")
     time.sleep(wait_s)
@@ -396,7 +396,7 @@ def main():
             # build + commit + Pages deploy still fit before 09:55.
             deadline = now_ist.replace(hour=9, minute=53, second=30,
                                        microsecond=0)
-            for wait in range(4):
+            for wait in range(10):
                 have = sum(1 for s in TICKERS
                            if any(b["t"] == "09:45"
                                   for b in data.get(s, {}).get(date_str, [])))
