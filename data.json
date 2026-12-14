@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-11",
+  "date": "2026-12-14",
   "status": "no_trade",
-  "snapshot": "2026-12-12 19:31 IST",
-  "scanned_count": 195,
+  "snapshot": "2026-12-14 12:36 IST",
+  "scanned_count": 196,
   "universe_count": 197,
   "checks": [
     "move under 2.5%",
@@ -21,50 +21,50 @@
   ],
   "picks": [
     {
-      "stock": "CDSL",
-      "side": "SHORT",
-      "move_pct": -3.9,
+      "stock": "ANGELONE",
+      "side": "LONG",
+      "move_pct": 4.05,
       "passed": 11,
       "total_checks": 13,
       "failed": [
         "move under 2.5%",
         "RSI zone"
       ],
-      "entry": 1372.8,
-      "sl": 1386.53,
-      "t1": 1345.34,
+      "entry": 402.9,
+      "sl": 398.87,
+      "t1": 410.96,
       "is_pick": false,
       "rank": 1
     },
     {
-      "stock": "MARICO",
+      "stock": "CAMS",
       "side": "LONG",
-      "move_pct": 1.41,
+      "move_pct": 3.85,
       "passed": 11,
       "total_checks": 13,
       "failed": [
-        "volume surge",
-        "gap agrees"
+        "move under 2.5%",
+        "RSI zone"
       ],
-      "entry": 945.4,
-      "sl": 935.95,
-      "t1": 964.31,
+      "entry": 753.35,
+      "sl": 745.82,
+      "t1": 768.42,
       "is_pick": false,
       "rank": 2
     },
     {
-      "stock": "GODREJCP",
-      "side": "LONG",
-      "move_pct": 1.27,
+      "stock": "VOLTAS",
+      "side": "SHORT",
+      "move_pct": -1.87,
       "passed": 11,
       "total_checks": 13,
       "failed": [
-        "gap agrees",
-        "RSI zone"
+        "volume surge",
+        "prev day break"
       ],
-      "entry": 903.65,
-      "sl": 894.61,
-      "t1": 921.72,
+      "entry": 1213.9,
+      "sl": 1226.04,
+      "t1": 1189.62,
       "is_pick": false,
       "rank": 3
     }

@@ -53,6 +53,60 @@
           "rank": 3
         }
       ]
+    },
+    {
+      "date": "2026-12-14",
+      "status": "no_trade",
+      "picks": [
+        {
+          "stock": "ANGELONE",
+          "side": "LONG",
+          "move_pct": 4.05,
+          "passed": 11,
+          "total_checks": 13,
+          "failed": [
+            "move under 2.5%",
+            "RSI zone"
+          ],
+          "entry": 402.9,
+          "sl": 398.87,
+          "t1": 410.96,
+          "is_pick": false,
+          "rank": 1
+        },
+        {
+          "stock": "CAMS",
+          "side": "LONG",
+          "move_pct": 3.85,
+          "passed": 11,
+          "total_checks": 13,
+          "failed": [
+            "move under 2.5%",
+            "RSI zone"
+          ],
+          "entry": 753.35,
+          "sl": 745.82,
+          "t1": 768.42,
+          "is_pick": false,
+          "rank": 2
+        },
+        {
+          "stock": "VOLTAS",
+          "side": "SHORT",
+          "move_pct": -1.87,
+          "passed": 11,
+          "total_checks": 13,
+          "failed": [
+            "volume surge",
+            "prev day break"
+          ],
+          "entry": 1213.9,
+          "sl": 1226.04,
+          "t1": 1189.62,
+          "is_pick": false,
+          "rank": 3
+        }
+      ]
     }
   ]
 }
