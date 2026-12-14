@@ -30,35 +30,12 @@
   .levels { white-space:nowrap; font-size:.88rem; }
   .scroll { overflow-x:auto; }
   .disclaimer { margin-top:36px; color:#9aa3b2; font-size:.8rem; line-height:1.5; }
-  /* PIN lock */
-  #lock { min-height:100vh; display:flex; align-items:center; justify-content:center; padding:20px; }
-  .card { background:#111a2e; border:1px solid #26314a; border-radius:16px;
-          padding:28px 24px; width:100%; max-width:340px; text-align:center; }
-  .card h1 { margin-top:0; }
-  .badge { color:#9aa3b2; font-size:.75rem; letter-spacing:.15em; }
-  input[type=password] { width:100%; padding:14px; font-size:1.3rem; text-align:center;
-    letter-spacing:.4em; border-radius:10px; border:1px solid #26314a;
-    background:#0b1220; color:#e8e4d8; margin:16px 0 12px; }
-  button { width:100%; padding:14px; font-size:1rem; font-weight:700; border:0;
-    border-radius:10px; background:#d4af37; color:#0b1220; cursor:pointer; }
-  #pinError { color:#e57373; min-height:1.2em; font-size:.9rem; margin-top:10px; }
   .hidden { display:none !important; }
 </style>
 </head>
 <body>
 
-<div id="lock">
-  <div class="card">
-    <div class="badge">PRIVATE</div>
-    <h1>Rutz criteria</h1>
-    <div>Enter PIN</div>
-    <input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="12">
-    <button id="unlock">Unlock</button>
-    <div id="pinError"></div>
-  </div>
-</div>
-
-<div id="app" class="wrap hidden">
+<div id="app" class="wrap">
   <h1>Rutz criteria — 9:50 list</h1>
   <div class="snapshot" id="snapshot">Loading…</div>
 
@@ -90,12 +67,6 @@
 </div>
 
 <script>
-// ============================================================
-// CHANGE THIS PIN before publishing. It is only a screen lock:
-// anyone who views the page source of a public repo can read it.
-// ============================================================
-const PIN = "212328";
-
 const $ = id => document.getElementById(id);
 
 function fmtMove(m) { return (m > 0 ? "+" : "") + Number(m).toFixed(2) + "%"; }
@@ -181,24 +152,7 @@ async function loadData() {
   } catch (e) { /* backtest optional — section stays hidden */ }
 }
 
-function unlock() {
-  if ($("pin").value === PIN) {
-    sessionStorage.setItem("rutz_unlocked", "1");
-    $("lock").classList.add("hidden");
-    $("app").classList.remove("hidden");
-    loadData();
-  } else {
-    $("pinError").textContent = "Wrong PIN";
-    $("pin").value = "";
-  }
-}
-$("unlock").addEventListener("click", unlock);
-$("pin").addEventListener("keydown", e => { if (e.key === "Enter") unlock(); });
-if (sessionStorage.getItem("rutz_unlocked") === "1") {
-  $("lock").classList.add("hidden");
-  $("app").classList.remove("hidden");
-  loadData();
-}
+loadData();
 </script>
 </body>
 </html>
