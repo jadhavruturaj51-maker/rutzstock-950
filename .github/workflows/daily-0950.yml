@@ -2,18 +2,20 @@ name: Daily 09:50 list
 
 on:
   schedule:
-    # Primary: 04:10 UTC = 09:40 IST, Monday-Friday. Starts early because
-    # GitHub cron can be delayed several minutes; scanner.py waits until
-    # 09:51 IST before fetching, then computes strictly as of 09:50 from
-    # 5-minute bars, with a 09:53:30 hard stop so the list publishes by
-    # Raj's 09:55 deadline.
+    # Seven triggers, Monday-Friday (UTC = IST - 5:30). GitHub's free
+    # scheduler delayed/dropped every run on the first live day
+    # (14 Dec 2026), so several chances are spread across the window:
+    # 09:35, 09:40, 09:43, 09:46, 09:48, 09:50, 09:52 IST.
+    # scanner.py waits until 09:51 IST before fetching, computes strictly
+    # as of 09:50, hard-stops retries at 09:53:30 so the list publishes
+    # by Raj's 09:55 deadline, and exits as a no-op if today's list is
+    # already published — so extra triggers are harmless.
+    - cron: '5 4 * * 1-5'
     - cron: '10 4 * * 1-5'
-    # Backup 1: 04:18 UTC = 09:48 IST. If the primary already published
-    # today's list this run exits as a no-op; if the primary was dropped,
-    # this one still waits until 09:51 and publishes by 09:55.
+    - cron: '13 4 * * 1-5'
+    - cron: '16 4 * * 1-5'
     - cron: '18 4 * * 1-5'
-    # Backup 2: 04:22 UTC = 09:52 IST, last resort so a list still
-    # publishes even if both earlier triggers were dropped.
+    - cron: '20 4 * * 1-5'
     - cron: '22 4 * * 1-5'
   workflow_dispatch: {}   # manual "Run workflow" button for testing
 
