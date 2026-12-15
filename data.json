@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-14",
+  "date": "2026-12-15",
   "status": "no_trade",
-  "snapshot": "2026-12-14 12:36 IST",
-  "scanned_count": 196,
+  "snapshot": "2026-12-15 11:01 IST",
+  "scanned_count": 197,
   "universe_count": 197,
   "checks": [
     "move under 2.5%",
@@ -21,50 +21,50 @@
   ],
   "picks": [
     {
-      "stock": "ANGELONE",
+      "stock": "MPHASIS",
       "side": "LONG",
-      "move_pct": 4.05,
+      "move_pct": 3.18,
       "passed": 11,
       "total_checks": 13,
       "failed": [
         "move under 2.5%",
         "RSI zone"
       ],
-      "entry": 402.9,
-      "sl": 398.87,
-      "t1": 410.96,
+      "entry": 2494.0,
+      "sl": 2469.06,
+      "t1": 2543.88,
       "is_pick": false,
       "rank": 1
     },
     {
-      "stock": "CAMS",
-      "side": "LONG",
-      "move_pct": 3.85,
+      "stock": "LODHA",
+      "side": "SHORT",
+      "move_pct": -1.67,
       "passed": 11,
       "total_checks": 13,
       "failed": [
-        "move under 2.5%",
-        "RSI zone"
+        "prev day break",
+        "range expansion"
       ],
-      "entry": 753.35,
-      "sl": 745.82,
-      "t1": 768.42,
+      "entry": 1234.0,
+      "sl": 1246.34,
+      "t1": 1209.32,
       "is_pick": false,
       "rank": 2
     },
     {
-      "stock": "VOLTAS",
-      "side": "SHORT",
-      "move_pct": -1.87,
+      "stock": "CESC",
+      "side": "LONG",
+      "move_pct": 0.98,
       "passed": 11,
       "total_checks": 13,
       "failed": [
         "volume surge",
-        "prev day break"
+        "close position"
       ],
-      "entry": 1213.9,
-      "sl": 1226.04,
-      "t1": 1189.62,
+      "entry": 126.27,
+      "sl": 125.01,
+      "t1": 128.8,
       "is_pick": false,
       "rank": 3
     }

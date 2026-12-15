@@ -107,6 +107,60 @@
           "rank": 3
         }
       ]
+    },
+    {
+      "date": "2026-12-15",
+      "status": "no_trade",
+      "picks": [
+        {
+          "stock": "MPHASIS",
+          "side": "LONG",
+          "move_pct": 3.18,
+          "passed": 11,
+          "total_checks": 13,
+          "failed": [
+            "move under 2.5%",
+            "RSI zone"
+          ],
+          "entry": 2494.0,
+          "sl": 2469.06,
+          "t1": 2543.88,
+          "is_pick": false,
+          "rank": 1
+        },
+        {
+          "stock": "LODHA",
+          "side": "SHORT",
+          "move_pct": -1.67,
+          "passed": 11,
+          "total_checks": 13,
+          "failed": [
+            "prev day break",
+            "range expansion"
+          ],
+          "entry": 1234.0,
+          "sl": 1246.34,
+          "t1": 1209.32,
+          "is_pick": false,
+          "rank": 2
+        },
+        {
+          "stock": "CESC",
+          "side": "LONG",
+          "move_pct": 0.98,
+          "passed": 11,
+          "total_checks": 13,
+          "failed": [
+            "volume surge",
+            "close position"
+          ],
+          "entry": 126.27,
+          "sl": 125.01,
+          "t1": 128.8,
+          "is_pick": false,
+          "rank": 3
+        }
+      ]
     }
   ]
 }
