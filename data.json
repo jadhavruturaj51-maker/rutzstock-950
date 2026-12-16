@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "status": "no_trade",
-  "snapshot": "2026-12-15 11:01 IST",
+  "snapshot": "2026-12-16 09:51 IST",
   "scanned_count": 197,
   "universe_count": 197,
   "checks": [
@@ -21,50 +21,50 @@
   ],
   "picks": [
     {
-      "stock": "MPHASIS",
-      "side": "LONG",
-      "move_pct": 3.18,
+      "stock": "PERSISTENT",
+      "side": "SHORT",
+      "move_pct": -2.78,
       "passed": 11,
       "total_checks": 13,
       "failed": [
         "move under 2.5%",
-        "RSI zone"
+        "volume surge"
       ],
-      "entry": 2494.0,
-      "sl": 2469.06,
-      "t1": 2543.88,
+      "entry": 6258.5,
+      "sl": 6321.09,
+      "t1": 6133.33,
       "is_pick": false,
       "rank": 1
     },
     {
-      "stock": "LODHA",
+      "stock": "SBIN",
       "side": "SHORT",
-      "move_pct": -1.67,
-      "passed": 11,
-      "total_checks": 13,
-      "failed": [
-        "prev day break",
-        "range expansion"
-      ],
-      "entry": 1234.0,
-      "sl": 1246.34,
-      "t1": 1209.32,
-      "is_pick": false,
-      "rank": 2
-    },
-    {
-      "stock": "CESC",
-      "side": "LONG",
-      "move_pct": 0.98,
+      "move_pct": -2.1,
       "passed": 11,
       "total_checks": 13,
       "failed": [
         "volume surge",
+        "RSI zone"
+      ],
+      "entry": 1097.9,
+      "sl": 1108.88,
+      "t1": 1075.94,
+      "is_pick": false,
+      "rank": 2
+    },
+    {
+      "stock": "PNB",
+      "side": "SHORT",
+      "move_pct": -1.6,
+      "passed": 11,
+      "total_checks": 13,
+      "failed": [
+        "RSI zone",
         "close position"
       ],
-      "entry": 126.27,
-      "sl": 125.01,
-      "t1": 128.8,
+      "entry": 143.1,
+      "sl": 144.53,
+      "t1": 140.24,
       "is_pick": false,
       "rank": 3
     }
