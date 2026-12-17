@@ -215,6 +215,59 @@
           "rank": 3
         }
       ]
+    },
+    {
+      "date": "2026-12-17",
+      "status": "no_trade",
+      "picks": [
+        {
+          "stock": "M&M",
+          "side": "SHORT",
+          "move_pct": -1.55,
+          "passed": 12,
+          "total_checks": 13,
+          "failed": [
+            "RSI zone"
+          ],
+          "entry": 3424.2,
+          "sl": 3458.44,
+          "t1": 3355.72,
+          "is_pick": false,
+          "rank": 1
+        },
+        {
+          "stock": "SIEMENS",
+          "side": "LONG",
+          "move_pct": 6.21,
+          "passed": 11,
+          "total_checks": 13,
+          "failed": [
+            "move under 2.5%",
+            "RSI zone"
+          ],
+          "entry": 4004.1,
+          "sl": 3964.06,
+          "t1": 4084.18,
+          "is_pick": false,
+          "rank": 2
+        },
+        {
+          "stock": "CGPOWER",
+          "side": "LONG",
+          "move_pct": 4.85,
+          "passed": 11,
+          "total_checks": 13,
+          "failed": [
+            "move under 2.5%",
+            "RSI zone"
+          ],
+          "entry": 828.35,
+          "sl": 820.07,
+          "t1": 844.92,
+          "is_pick": false,
+          "rank": 3
+        }
+      ]
     }
   ]
 }

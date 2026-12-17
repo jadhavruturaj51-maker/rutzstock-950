@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-16",
+  "date": "2026-12-17",
   "status": "no_trade",
-  "snapshot": "2026-12-16 09:51 IST",
+  "snapshot": "2026-12-17 09:51 IST",
   "scanned_count": 197,
   "universe_count": 197,
   "checks": [
@@ -21,50 +21,49 @@
   ],
   "picks": [
     {
-      "stock": "PERSISTENT",
+      "stock": "M&M",
       "side": "SHORT",
-      "move_pct": -2.78,
-      "passed": 11,
+      "move_pct": -1.55,
+      "passed": 12,
       "total_checks": 13,
       "failed": [
-        "move under 2.5%",
-        "volume surge"
+        "RSI zone"
       ],
-      "entry": 6258.5,
-      "sl": 6321.09,
-      "t1": 6133.33,
+      "entry": 3424.2,
+      "sl": 3458.44,
+      "t1": 3355.72,
       "is_pick": false,
       "rank": 1
     },
     {
-      "stock": "SBIN",
-      "side": "SHORT",
-      "move_pct": -2.1,
+      "stock": "SIEMENS",
+      "side": "LONG",
+      "move_pct": 6.21,
       "passed": 11,
       "total_checks": 13,
       "failed": [
-        "volume surge",
+        "move under 2.5%",
         "RSI zone"
       ],
-      "entry": 1097.9,
-      "sl": 1108.88,
-      "t1": 1075.94,
+      "entry": 4004.1,
+      "sl": 3964.06,
+      "t1": 4084.18,
       "is_pick": false,
       "rank": 2
     },
     {
-      "stock": "PNB",
-      "side": "SHORT",
-      "move_pct": -1.6,
+      "stock": "CGPOWER",
+      "side": "LONG",
+      "move_pct": 4.85,
       "passed": 11,
       "total_checks": 13,
       "failed": [
-        "RSI zone",
-        "close position"
+        "move under 2.5%",
+        "RSI zone"
       ],
-      "entry": 143.1,
-      "sl": 144.53,
-      "t1": 140.24,
+      "entry": 828.35,
+      "sl": 820.07,
+      "t1": 844.92,
       "is_pick": false,
       "rank": 3
     }
