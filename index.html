@@ -39,16 +39,23 @@
   <h1>Rutz criteria — 9:50 list</h1>
   <div class="snapshot" id="snapshot">Loading…</div>
 
-  <h2>Today / latest run</h2>
-  <div class="status" id="todayStatus"></div>
+  <h2>Yahoo Scanner — today / latest run</h2>
+  <div class="status" id="yahooStatus"></div>
   <div class="scroll"><table>
     <thead><tr><th>STOCK</th><th>SIDE</th><th>MOVE</th><th>PASSED</th><th>REF LEVELS</th></tr></thead>
-    <tbody id="todayBody"></tbody>
+    <tbody id="yahooBody"></tbody>
   </table></div>
 
-  <h2>History — past lists</h2>
+  <h2>Angel One Scanner — today / latest run</h2>
+  <div class="status" id="angelStatus"></div>
   <div class="scroll"><table>
-    <thead><tr><th>DATE</th><th>STOCK</th><th>SIDE</th><th>PASSED</th><th>DAY</th></tr></thead>
+    <thead><tr><th>STOCK</th><th>SIDE</th><th>MOVE</th><th>PASSED</th><th>REF LEVELS</th></tr></thead>
+    <tbody id="angelBody"></tbody>
+  </table></div>
+
+  <h2>History — past lists (Yahoo vs Angel One)</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>DATE</th><th>YAHOO PICKS</th><th>ANGEL ONE PICKS</th></tr></thead>
     <tbody id="historyBody"></tbody>
   </table></div>
 
@@ -74,15 +81,28 @@ function sideCell(side) {
   return '<span class="' + (side === "LONG" ? "long" : "short") + '">' + side + "</span>";
 }
 
-function renderToday(data) {
-  $("snapshot").textContent =
-    "Data snapshot: " + (data.snapshot || data.date) +
-    " · scanned " + (data.scanned_count ?? "?") + " F&O stocks as of 09:50 IST";
-  const isPick = data.status === "pick";
-  $("todayStatus").innerHTML = data.date + " — " +
+function sectionOf(data, key) {
+  // New data.json carries yahoo/angel objects; old files only have
+  // top-level Yahoo fields and no Angel section.
+  if (data[key]) return data[key];
+  if (key === "yahoo") return data;
+  return null;
+}
+
+function renderSection(section, statusId, bodyId) {
+  if (!section || section.status === "unavailable") {
+    $(statusId).innerHTML =
+      '<span class="notrade">unavailable for this run</span>';
+    $(bodyId).innerHTML =
+      "<tr><td colspan='5'>No data from this scanner for this run.</td></tr>";
+    return;
+  }
+  const isPick = section.status === "pick";
+  $(statusId).innerHTML = section.date + " — " +
     (isPick ? '<span class="pick">PICK</span>'
-            : '<span class="notrade">no_trade (no stock passed all checks)</span>');
-  $("todayBody").innerHTML = (data.picks || []).map(p =>
+            : '<span class="notrade">no_trade (no stock passed all checks)</span>') +
+    " · scanned " + (section.scanned_count ?? "?") + " stocks";
+  $(bodyId).innerHTML = (section.picks || []).map(p =>
     "<tr><td><span class='stock'>" + p.stock + "</span>" +
       (p.failed && p.failed.length
         ? "<div class='failed'>failed: " + p.failed.join(", ") + "</div>" : "") +
@@ -90,24 +110,40 @@ function renderToday(data) {
     "<td>" + fmtMove(p.move_pct) + "</td>" +
     "<td>" + p.passed + "/" + p.total_checks + "</td>" +
     "<td class='levels'>entry " + p.entry + " · SL " + p.sl + " · T1 " + p.t1 + "</td></tr>"
-  ).join("");
+  ).join("") || "<tr><td colspan='5'>No picks.</td></tr>";
+}
+
+function renderToday(data) {
+  $("snapshot").textContent =
+    "Data snapshot: " + (data.generated_at || data.snapshot || data.date) +
+    " · as of 09:50 IST · Yahoo and Angel One scanners run separately";
+  renderSection(sectionOf(data, "yahoo"), "yahooStatus", "yahooBody");
+  renderSection(sectionOf(data, "angel"), "angelStatus", "angelBody");
+}
+
+function picksCell(section) {
+  if (!section || section.status === "unavailable")
+    return '<span class="notrade">unavailable</span>';
+  const label = section.status === "pick"
+    ? ' <span class="pick">PICK</span>' : "";
+  const lines = (section.picks || []).map(p =>
+    "<span class='stock'>" + p.stock + "</span> " + sideCell(p.side) +
+    " " + fmtMove(p.move_pct) + " · " + p.passed + "/" + p.total_checks
+  ).join("<br>");
+  return (lines || "no picks") + label;
 }
 
 function renderHistory(hist) {
   const days = (hist.days || []).slice().sort((a, b) => b.date.localeCompare(a.date));
   let html = "";
   for (const day of days) {
-    const label = day.status === "pick"
-      ? '<span class="pick">PICK</span>' : '<span class="notrade">no pick</span>';
-    for (const p of day.picks || []) {
-      html += "<tr><td>" + day.date + "</td>" +
-        "<td><span class='stock'>" + p.stock + "</span></td>" +
-        "<td>" + sideCell(p.side) + "</td>" +
-        "<td>" + p.passed + "/" + p.total_checks + "</td>" +
-        "<td>" + label + "</td></tr>";
-    }
+    // Old entries have only top-level Yahoo picks, no angel object.
+    const yahoo = day.yahoo || day;
+    html += "<tr><td>" + day.date + "</td>" +
+      "<td>" + picksCell(yahoo) + "</td>" +
+      "<td>" + picksCell(day.angel || null) + "</td></tr>";
   }
-  $("historyBody").innerHTML = html || "<tr><td colspan='5'>No history yet.</td></tr>";
+  $("historyBody").innerHTML = html || "<tr><td colspan='3'>No history yet.</td></tr>";
 }
 
 function renderBacktest(bt) {
