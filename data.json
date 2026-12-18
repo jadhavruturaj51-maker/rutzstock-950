@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "status": "no_trade",
-  "snapshot": "2026-12-17 09:51 IST",
-  "scanned_count": 197,
+  "snapshot": "2026-12-18 09:51 IST",
+  "scanned_count": 195,
   "universe_count": 197,
   "checks": [
     "move under 2.5%",
@@ -21,49 +21,47 @@
   ],
   "picks": [
     {
-      "stock": "M&M",
+      "stock": "DABUR",
       "side": "SHORT",
-      "move_pct": -1.55,
+      "move_pct": -2.43,
       "passed": 12,
       "total_checks": 13,
       "failed": [
         "RSI zone"
       ],
-      "entry": 3424.2,
-      "sl": 3458.44,
-      "t1": 3355.72,
+      "entry": 387.1,
+      "sl": 390.97,
+      "t1": 379.36,
       "is_pick": false,
       "rank": 1
     },
     {
-      "stock": "SIEMENS",
-      "side": "LONG",
-      "move_pct": 6.21,
-      "passed": 11,
+      "stock": "COLPAL",
+      "side": "SHORT",
+      "move_pct": -1.83,
+      "passed": 12,
       "total_checks": 13,
       "failed": [
-        "move under 2.5%",
         "RSI zone"
       ],
-      "entry": 4004.1,
-      "sl": 3964.06,
-      "t1": 4084.18,
+      "entry": 1678.6,
+      "sl": 1695.39,
+      "t1": 1645.03,
       "is_pick": false,
       "rank": 2
     },
     {
-      "stock": "CGPOWER",
+      "stock": "SUNPHARMA",
       "side": "LONG",
-      "move_pct": 4.85,
-      "passed": 11,
+      "move_pct": 1.16,
+      "passed": 12,
       "total_checks": 13,
       "failed": [
-        "move under 2.5%",
-        "RSI zone"
+        "gap agrees"
       ],
-      "entry": 828.35,
-      "sl": 820.07,
-      "t1": 844.92,
+      "entry": 2109.2,
+      "sl": 2088.11,
+      "t1": 2151.38,
       "is_pick": false,
       "rank": 3
     }

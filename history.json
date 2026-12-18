@@ -268,6 +268,57 @@
           "rank": 3
         }
       ]
+    },
+    {
+      "date": "2026-12-18",
+      "status": "no_trade",
+      "picks": [
+        {
+          "stock": "DABUR",
+          "side": "SHORT",
+          "move_pct": -2.43,
+          "passed": 12,
+          "total_checks": 13,
+          "failed": [
+            "RSI zone"
+          ],
+          "entry": 387.1,
+          "sl": 390.97,
+          "t1": 379.36,
+          "is_pick": false,
+          "rank": 1
+        },
+        {
+          "stock": "COLPAL",
+          "side": "SHORT",
+          "move_pct": -1.83,
+          "passed": 12,
+          "total_checks": 13,
+          "failed": [
+            "RSI zone"
+          ],
+          "entry": 1678.6,
+          "sl": 1695.39,
+          "t1": 1645.03,
+          "is_pick": false,
+          "rank": 2
+        },
+        {
+          "stock": "SUNPHARMA",
+          "side": "LONG",
+          "move_pct": 1.16,
+          "passed": 12,
+          "total_checks": 13,
+          "failed": [
+            "gap agrees"
+          ],
+          "entry": 2109.2,
+          "sl": 2088.11,
+          "t1": 2151.38,
+          "is_pick": false,
+          "rank": 3
+        }
+      ]
     }
   ]
 }
