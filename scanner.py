@@ -37,7 +37,8 @@ import time
 import urllib.error
 import urllib.request
 from collections import defaultdict
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import (FIRST_COMPLETED,
+                                ThreadPoolExecutor, wait)
 from datetime import datetime, timedelta, timezone
 
 from fno_tickers import TICKERS, yahoo_ticker
@@ -389,7 +390,7 @@ def fetch_angel(date_str=None):
     pin = os.environ.get("ANGEL_PIN", "").strip()
     totp_secret = os.environ.get("ANGEL_TOTP_SECRET", "").strip()
     if not (api_key and client_id and pin and totp_secret):
-        print("Angel One credentials not set; using Yahoo.")
+        print("Angel One credentials not set; using Yahoo.", flush=True)
         return None
 
     # --- login (TOTP generated locally; nothing secret is printed) ---
@@ -402,12 +403,12 @@ def fetch_angel(date_str=None):
         jwt = (resp.get("data") or {}).get("jwtToken")
         if not jwt:
             print(f"Angel One login failed: {resp.get('message', 'no token')}",
-                  file=sys.stderr)
+                  file=sys.stderr, flush=True)
             return None
     except Exception as e:
-        print(f"Angel One login error: {e}", file=sys.stderr)
+        print(f"Angel One login error: {e}", file=sys.stderr, flush=True)
         return None
-    print("Angel One login OK.")
+    print("Angel One login OK.", flush=True)
 
     # --- scrip master: NSE equity symbol -> token ---
     try:
@@ -416,7 +417,7 @@ def fetch_angel(date_str=None):
         with urllib.request.urlopen(req, timeout=60) as resp:
             scrips = json.loads(resp.read().decode())
     except Exception as e:
-        print(f"Angel One scrip master error: {e}", file=sys.stderr)
+        print(f"Angel One scrip master error: {e}", file=sys.stderr, flush=True)
         return None
     token_by_symbol = {}
     for s in scrips:
@@ -432,16 +433,23 @@ def fetch_angel(date_str=None):
         else:
             unmapped.append(ticker)
     print(f"Angel One symbol mapping: {len(tokens)}/{len(TICKERS)} mapped"
-          + (f"; unmapped: {', '.join(unmapped)}" if unmapped else ""))
+          + (f"; unmapped: {', '.join(unmapped)}" if unmapped else ""),
+          flush=True)
 
-    # --- historical 5m candles, paced to <=3 requests/second ---
+    # --- historical 5m candles, paced to <=120 requests/minute ---
+    # Hard 100s budget for the whole candle fetch: whatever is fetched by
+    # then is returned and the caller's coverage logic decides on Yahoo
+    # fallback. Without this, slow/timeout responses x 197 stocks x
+    # retries hung a live compare run for 16+ minutes with no output.
     end_day = (datetime.strptime(date_str, "%Y-%m-%d") if date_str
                else datetime.now(IST).replace(tzinfo=None))
     from_str = (end_day - timedelta(days=14)).strftime("%Y-%m-%d 09:15")
     to_str = end_day.strftime("%Y-%m-%d 15:30")
     headers = _angel_headers(api_key, jwt)
     print(f"Angel One candle request: interval=FIVE_MINUTE "
-          f"fromdate={from_str} todate={to_str}")
+          f"fromdate={from_str} todate={to_str}", flush=True)
+    fetch_start = time.monotonic()
+    fetch_deadline = fetch_start + 100.0
     pace_lock = threading.Lock()
     last_start = [0.0]
     diag_lock = threading.Lock()
@@ -451,54 +459,63 @@ def fetch_angel(date_str=None):
         with diag_lock:
             diag["errors"][key] += 1
 
+    def note_first(msg):
+        with diag_lock:
+            if not diag["first_printed"]:
+                diag["first_printed"] = True
+                print(msg, file=sys.stderr, flush=True)
+
     def fetch_one(item):
         ticker, token = item
         payload = {"exchange": "NSE", "symboltoken": str(token),
                    "interval": "FIVE_MINUTE",
                    "fromdate": from_str, "todate": to_str}
         # Angel reports rate limiting as HTTP 200 with status=false and
-        # errorcode AB1004 (or a plain-text "exceeding access rate" body),
-        # so retry those too, not just HTTP errors. Pacing 0.52s keeps us
-        # under the documented 120 requests/minute historical limit
-        # (0.34s pacing = ~176/min and tripped the limiter).
-        for attempt in range(3):
-            with pace_lock:  # space request starts >=0.52s apart
-                wait = last_start[0] + 0.52 - time.monotonic()
+        # errorcode AB1004 (or a plain-text "exceeding access rate" body).
+        # Retry ONCE, only for rate-limit/5xx, 2s backoff; never retry a
+        # timeout. Pacing 0.505s keeps us under the documented
+        # 120 requests/minute historical limit.
+        for attempt in range(2):
+            remaining = fetch_deadline - time.monotonic()
+            if remaining <= 0:
+                return ticker, [], "budget exceeded"
+            with pace_lock:  # space request starts >=0.505s apart
+                wait = last_start[0] + 0.505 - time.monotonic()
                 if wait > 0:
                     time.sleep(wait)
                 last_start[0] = time.monotonic()
+            remaining = fetch_deadline - time.monotonic()
+            if remaining <= 0:
+                return ticker, [], "budget exceeded"
             try:
-                status, resp = _post_json_status(ANGEL_CANDLE_URL,
-                                                 payload, headers)
+                status, resp = _post_json_status(
+                    ANGEL_CANDLE_URL, payload, headers,
+                    timeout=min(6.0, remaining))
             except urllib.error.HTTPError as e:
                 body = ""
                 try:
                     body = e.read().decode(errors="replace")[:200]
                 except Exception:
                     pass
-                with diag_lock:
-                    if not diag["first_printed"]:
-                        diag["first_printed"] = True
-                        print(f"Angel One first candle response: "
-                              f"HTTP {e.code} body={body!r}",
-                              file=sys.stderr)
+                note_first(f"Angel One first candle response: "
+                           f"HTTP {e.code} body={body!r}")
                 note_error(f"HTTP {e.code}")
-                if attempt < 2 and e.code in (429, 500, 502, 503, 504):
-                    time.sleep(2.0 * (attempt + 1))
+                if attempt == 0 and e.code in (429, 500, 502, 503, 504) \
+                        and time.monotonic() + 2.0 < fetch_deadline:
+                    time.sleep(2.0)
                     continue
-                return ticker, []
-            except Exception as e:  # incl. plain-text rate-limit body
-                with diag_lock:
-                    if not diag["first_printed"]:
-                        diag["first_printed"] = True
-                        print(f"Angel One first candle response: "
-                              f"error {type(e).__name__}: {e}",
-                              file=sys.stderr)
+                return ticker, [], f"HTTP {e.code}"
+            except Exception as e:
+                # Plain-text rate-limit body -> JSONDecodeError: retry once.
+                # Timeouts and everything else: no retry.
+                note_first(f"Angel One first candle response: "
+                           f"error {type(e).__name__}: {e}")
                 note_error(f"{type(e).__name__}: {e}"[:120])
-                if attempt < 2:
-                    time.sleep(2.0 * (attempt + 1))
+                if attempt == 0 and isinstance(e, json.JSONDecodeError) \
+                        and time.monotonic() + 2.0 < fetch_deadline:
+                    time.sleep(2.0)
                     continue
-                return ticker, []
+                return ticker, [], f"{type(e).__name__}: {e}"
             candles = resp.get("data") or []
             with diag_lock:
                 if not diag["first_printed"]:
@@ -507,49 +524,101 @@ def fetch_angel(date_str=None):
                           f"status={resp.get('status')} "
                           f"message={resp.get('message')!r} "
                           f"errorcode={resp.get('errorcode')!r} "
-                          f"candles={len(candles)}")
+                          f"candles={len(candles)}", flush=True)
             if candles:
-                return ticker, candles
+                return ticker, candles, None
             err = (f"{resp.get('errorcode') or 'no-errorcode'}: "
                    f"{resp.get('message') or 'empty data'}")
             note_error(err[:120])
-            # Retry only transient/rate-limit failures; a hard auth or
-            # parameter error will fail identically for every stock.
-            if attempt < 2 and (resp.get("errorcode") in ("AB1004", "AB1009")
-                                or "rate" in err.lower()
-                                or "try after" in err.lower()):
-                time.sleep(2.0 * (attempt + 1))
+            # Retry once only on transient/rate-limit failures; a hard
+            # auth or parameter error fails identically for every stock.
+            if attempt == 0 and (resp.get("errorcode") in ("AB1004", "AB1009")
+                                 or "rate" in err.lower()
+                                 or "try after" in err.lower()) \
+                    and time.monotonic() + 2.0 < fetch_deadline:
+                time.sleep(2.0)
                 continue
-            return ticker, []
-        return ticker, []
+            return ticker, [], err
+        return ticker, [], "retries exhausted"
+
+    # Fail fast: if the first 5 candle responses are all errors with the
+    # same message (e.g. "Invalid API Key"), every remaining stock will
+    # fail the same way; abort now and let Yahoo fallback take over
+    # instead of pacing through all 197.
+    items = list(tokens.items())
+    probe = [fetch_one(item) for item in items[:5]]
+    probe_errs = [err for _, candles, err in probe if not candles and err]
+    if len(probe) == 5 and len(probe_errs) == 5 \
+            and len(set(probe_errs)) == 1:
+        print(f"Angel One candle fetch aborted: first 5 responses all "
+              f"failed with same error ({probe_errs[0]}); "
+              f"falling back to Yahoo.", file=sys.stderr, flush=True)
+        return None
+
+    results = list(probe)
+    done = len(results)
+    print(f"Angel One candle progress: {done}/{len(items)} stocks, "
+          f"{time.monotonic() - fetch_start:.0f}s elapsed", flush=True)
+    aborted = 0
+    pool = ThreadPoolExecutor(max_workers=3)
+    try:
+        futures = {pool.submit(fetch_one, item): item[0]
+                   for item in items[5:]}
+        pending = set(futures)
+        while pending:
+            remaining = fetch_deadline - time.monotonic()
+            if remaining <= 0:
+                break
+            finished, pending = wait(pending, timeout=remaining,
+                                     return_when=FIRST_COMPLETED)
+            if not finished:
+                break
+            for fut in finished:
+                results.append(fut.result())
+                done += 1
+                if done % 50 == 0:
+                    print(f"Angel One candle progress: {done}/{len(items)} "
+                          f"stocks, "
+                          f"{time.monotonic() - fetch_start:.0f}s elapsed",
+                          flush=True)
+        aborted = len(pending)
+        for fut in pending:
+            fut.cancel()
+    finally:
+        # Do not block on in-flight requests past the budget; each is
+        # capped by the 6s per-request timeout and its result is dropped.
+        pool.shutdown(wait=False, cancel_futures=True)
+    if aborted:
+        print(f"Angel One candle fetch budget (100s) hit: returning "
+              f"{done}/{len(items)} stocks fetched, {aborted} aborted.",
+              file=sys.stderr, flush=True)
 
     data = defaultdict(lambda: defaultdict(list))
-    with ThreadPoolExecutor(max_workers=3) as pool:
-        for ticker, candles in pool.map(fetch_one, tokens.items()):
-            for c in candles:
-                try:
-                    ts = c[0]  # "2026-12-18T09:15:00+05:30"
-                    data[ticker][ts[:10]].append({
-                        "t": ts[11:16],
-                        "open": float(c[1]), "high": float(c[2]),
-                        "low": float(c[3]), "close": float(c[4]),
-                        "volume": float(c[5] or 0),
-                    })
-                except (TypeError, ValueError, IndexError):
-                    continue
+    for ticker, candles, _err in results:
+        for c in candles:
+            try:
+                ts = c[0]  # "2026-12-18T09:15:00+05:30"
+                data[ticker][ts[:10]].append({
+                    "t": ts[11:16],
+                    "open": float(c[1]), "high": float(c[2]),
+                    "low": float(c[3]), "close": float(c[4]),
+                    "volume": float(c[5] or 0),
+                })
+            except (TypeError, ValueError, IndexError):
+                continue
     for stock in data:
         for d in data[stock]:
             data[stock][d].sort(key=lambda b: b["t"])
     got = sum(1 for s in TICKERS if data.get(s))
-    print(f"Angel One candles: {got}/{len(TICKERS)} stocks returned data.")
+    print(f"Angel One candles: {got}/{len(TICKERS)} stocks returned data "
+          f"in {time.monotonic() - fetch_start:.0f}s.", flush=True)
     if diag["errors"]:
         print("Angel One candle failures by error: "
               + "; ".join(f"{k} x{v}" for k, v in
                           sorted(diag["errors"].items(),
                                  key=lambda kv: -kv[1])),
-              file=sys.stderr)
+              file=sys.stderr, flush=True)
     return data
-
 
 def coverage_0945(data, date_str):
     """How many universe stocks have today's 09:45 bar."""
@@ -666,16 +735,16 @@ def main():
         data = fetch_angel(date_str)
         if data is not None:
             have = coverage_0945(data, date_str)
-            print(f"Angel One 09:45 bar coverage: {have}/{len(TICKERS)}")
+            print(f"Angel One 09:45 bar coverage: {have}/{len(TICKERS)}", flush=True)
             if have >= 0.5 * len(TICKERS):
                 data_source = "angelone"
-            elif is_today and now_ist.weekday() < 5 \
+            elif have >= 30 and is_today and now_ist.weekday() < 5 \
                     and datetime.now(IST) >= deadline:
                 print("09:53:30 deadline hit; publishing Angel One data "
-                      "with available coverage to meet 09:55.")
+                      "with available coverage to meet 09:55.", flush=True)
                 data_source = "angelone"
             else:
-                print("Angel One coverage too low; falling back to Yahoo.")
+                print("Angel One coverage too low; falling back to Yahoo.", flush=True)
                 data = None
         if data is None:
             data = fetch_yahoo()
