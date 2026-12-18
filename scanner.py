@@ -19,17 +19,25 @@ Reference levels only: entry = 09:50 close, SL 1% against, T1 2% in favour.
 This is information only, not advice. Own risk.
 
 Usage:
-    python scanner.py                 # today (IST), live Yahoo data
+    python scanner.py                 # today (IST), Angel One data, Yahoo fallback
     python scanner.py --date 2026-12-11
     python scanner.py --date 2026-12-11 --csv path/to/5m.csv   # offline test
 """
 import argparse
+import base64
 import csv
+import hashlib
+import hmac
 import json
 import os
+import struct
 import sys
+import threading
 import time
+import urllib.error
+import urllib.request
 from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 
 from fno_tickers import TICKERS, yahoo_ticker
@@ -292,6 +300,199 @@ def fetch_yahoo():
 
 
 # ---------------------------------------------------------------------------
+# Angel One SmartAPI (primary live source; Yahoo is fallback).
+# Credentials come only from environment variables (GitHub Actions secrets:
+# ANGEL_API_KEY, ANGEL_CLIENT_ID, ANGEL_PIN, ANGEL_TOTP_SECRET). They are
+# never printed. Data-only use: login + historical candles, no orders.
+# ---------------------------------------------------------------------------
+ANGEL_LOGIN_URL = ("https://apiconnect.angelone.in/rest/auth/angelbroking/"
+                   "user/v1/loginByPassword")
+ANGEL_CANDLE_URL = ("https://apiconnect.angelone.in/rest/secure/angelbroking/"
+                    "historical/v1/getCandleData")
+ANGEL_SCRIP_URL = ("https://margincalculator.angelbroking.com/OpenAPI_File/"
+                   "files/OpenAPIScripMaster.json")
+
+
+def totp_code(secret, timestamp=None, digits=6):
+    """RFC 6238 TOTP (SHA-1, 30s step) with stdlib only."""
+    key = base64.b32decode(secret.replace(" ", "").upper()
+                           + "=" * (-len(secret.replace(" ", "")) % 8))
+    counter = int((time.time() if timestamp is None else timestamp) // 30)
+    digest = hmac.new(key, struct.pack(">Q", counter), hashlib.sha1).digest()
+    offset = digest[-1] & 0x0F
+    code = (struct.unpack(">I", digest[offset:offset + 4])[0]
+            & 0x7FFFFFFF) % (10 ** digits)
+    return str(code).zfill(digits)
+
+
+def _angel_headers(api_key, jwt=None):
+    headers = {
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+        "X-UserType": "USER",
+        "X-SourceID": "WEB",
+        "X-ClientLocalIP": "127.0.0.1",
+        "X-ClientPublicIP": "127.0.0.1",
+        "X-MACAddress": "00:00:00:00:00:00",
+        "X-PrivateKey": api_key,
+    }
+    if jwt:
+        headers["Authorization"] = "Bearer " + jwt
+    return headers
+
+
+def _post_json(url, payload, headers, timeout=15):
+    req = urllib.request.Request(
+        url, data=json.dumps(payload).encode(), headers=headers,
+        method="POST")
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        return json.loads(resp.read().decode())
+
+
+def _angel_symbol_variants(ticker):
+    """Candidate Angel/NSE symbols for a universe ticker, best first.
+
+    Covers renames (LIC->LICI, ZOMATO->ETERNAL, TATAMOTORS->TMPV, ... via
+    YAHOO_MAP, which tracks current NSE symbols) and '&' spellings
+    (M&M, M&MFIN). BAJAJ-AUTO keeps its hyphen in the scrip master.
+    """
+    variants = [ticker, yahoo_ticker(ticker)]
+    for v in list(variants):
+        if "&" in v:
+            variants.append(v.replace("&", "AND"))
+            variants.append(v.replace("&", ""))
+    seen, out = set(), []
+    for v in variants:
+        if v not in seen:
+            seen.add(v)
+            out.append(v)
+    return out
+
+
+def fetch_angel(date_str=None):
+    """Fetch ~14 days of 5m bars from Angel One SmartAPI.
+
+    Returns {stock: {date_str: [bars...]}} like fetch_yahoo(), or None if
+    credentials are missing / login or scrip master fails (caller then
+    falls back to Yahoo). Partial data is returned as-is; the caller
+    decides on coverage.
+    """
+    api_key = os.environ.get("ANGEL_API_KEY", "").strip()
+    client_id = os.environ.get("ANGEL_CLIENT_ID", "").strip()
+    pin = os.environ.get("ANGEL_PIN", "").strip()
+    totp_secret = os.environ.get("ANGEL_TOTP_SECRET", "").strip()
+    if not (api_key and client_id and pin and totp_secret):
+        print("Angel One credentials not set; using Yahoo.")
+        return None
+
+    # --- login (TOTP generated locally; nothing secret is printed) ---
+    try:
+        resp = _post_json(ANGEL_LOGIN_URL, {
+            "clientcode": client_id,
+            "password": pin,
+            "totp": totp_code(totp_secret),
+        }, _angel_headers(api_key))
+        jwt = (resp.get("data") or {}).get("jwtToken")
+        if not jwt:
+            print(f"Angel One login failed: {resp.get('message', 'no token')}",
+                  file=sys.stderr)
+            return None
+    except Exception as e:
+        print(f"Angel One login error: {e}", file=sys.stderr)
+        return None
+    print("Angel One login OK.")
+
+    # --- scrip master: NSE equity symbol -> token ---
+    try:
+        req = urllib.request.Request(ANGEL_SCRIP_URL,
+                                     headers={"Accept": "application/json"})
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            scrips = json.loads(resp.read().decode())
+    except Exception as e:
+        print(f"Angel One scrip master error: {e}", file=sys.stderr)
+        return None
+    token_by_symbol = {}
+    for s in scrips:
+        sym = s.get("symbol", "")
+        if s.get("exch_seg") == "NSE" and sym.endswith("-EQ"):
+            token_by_symbol[sym[:-3]] = s.get("token")
+    tokens, unmapped = {}, []
+    for ticker in TICKERS:
+        for variant in _angel_symbol_variants(ticker):
+            if variant in token_by_symbol:
+                tokens[ticker] = token_by_symbol[variant]
+                break
+        else:
+            unmapped.append(ticker)
+    print(f"Angel One symbol mapping: {len(tokens)}/{len(TICKERS)} mapped"
+          + (f"; unmapped: {', '.join(unmapped)}" if unmapped else ""))
+
+    # --- historical 5m candles, paced to <=3 requests/second ---
+    end_day = (datetime.strptime(date_str, "%Y-%m-%d") if date_str
+               else datetime.now(IST).replace(tzinfo=None))
+    from_str = (end_day - timedelta(days=14)).strftime("%Y-%m-%d 09:15")
+    to_str = end_day.strftime("%Y-%m-%d 15:30")
+    headers = _angel_headers(api_key, jwt)
+    pace_lock = threading.Lock()
+    last_start = [0.0]
+
+    def fetch_one(item):
+        ticker, token = item
+        payload = {"exchange": "NSE", "symboltoken": str(token),
+                   "interval": "FIVE_MINUTE",
+                   "fromdate": from_str, "todate": to_str}
+        for attempt in range(2):
+            with pace_lock:  # space request starts >=0.34s apart
+                wait = last_start[0] + 0.34 - time.monotonic()
+                if wait > 0:
+                    time.sleep(wait)
+                last_start[0] = time.monotonic()
+            try:
+                resp = _post_json(ANGEL_CANDLE_URL, payload, headers)
+                candles = resp.get("data") or []
+                return ticker, candles
+            except urllib.error.HTTPError as e:
+                if attempt == 0 and e.code in (429, 500, 502, 503, 504):
+                    time.sleep(2.0)
+                    continue
+                return ticker, []
+            except Exception:
+                if attempt == 0:
+                    time.sleep(2.0)
+                    continue
+                return ticker, []
+        return ticker, []
+
+    data = defaultdict(lambda: defaultdict(list))
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        for ticker, candles in pool.map(fetch_one, tokens.items()):
+            for c in candles:
+                try:
+                    ts = c[0]  # "2026-12-18T09:15:00+05:30"
+                    data[ticker][ts[:10]].append({
+                        "t": ts[11:16],
+                        "open": float(c[1]), "high": float(c[2]),
+                        "low": float(c[3]), "close": float(c[4]),
+                        "volume": float(c[5] or 0),
+                    })
+                except (TypeError, ValueError, IndexError):
+                    continue
+    for stock in data:
+        for d in data[stock]:
+            data[stock][d].sort(key=lambda b: b["t"])
+    got = sum(1 for s in TICKERS if data.get(s))
+    print(f"Angel One candles: {got}/{len(TICKERS)} stocks returned data.")
+    return data
+
+
+def coverage_0945(data, date_str):
+    """How many universe stocks have today's 09:45 bar."""
+    return sum(1 for s in TICKERS
+               if any(b["t"] == "09:45"
+                      for b in data.get(s, {}).get(date_str, [])))
+
+
+# ---------------------------------------------------------------------------
 # Build one day's result from loaded data.
 # ---------------------------------------------------------------------------
 def build_day(data, date_str):
@@ -377,6 +578,7 @@ def main():
     date_str = args.date or now_ist.strftime("%Y-%m-%d")
     is_today = date_str == now_ist.strftime("%Y-%m-%d")
 
+    data_source = "csv" if args.csv else "yahoo"
     if args.csv:
         data = load_csv(args.csv)
     else:
@@ -387,29 +589,46 @@ def main():
             return 0
         if is_today and now_ist.weekday() < 5:
             wait_until_0951(now_ist)
-        data = fetch_yahoo()
-        # At 09:50 sharp the 09:45 bar may not be published yet for all
-        # stocks. Wait and refetch a few times before giving up.
-        if is_today and now_ist.weekday() < 5:
-            # Hard deadline: Raj wants the list by 09:55. Retry in 30s
-            # steps, but never start another wait after 09:53:30, so the
-            # build + commit + Pages deploy still fit before 09:55.
-            deadline = now_ist.replace(hour=9, minute=53, second=30,
-                                       microsecond=0)
-            for wait in range(10):
-                have = sum(1 for s in TICKERS
-                           if any(b["t"] == "09:45"
-                                  for b in data.get(s, {}).get(date_str, [])))
-                print(f"09:45 bar coverage: {have}/{len(TICKERS)}")
-                if have >= 0.5 * len(TICKERS):
-                    break
-                if datetime.now(IST) >= deadline:
-                    print("09:53:30 deadline hit; publishing with "
-                          "available coverage to meet 09:55.")
-                    break
-                print("waiting 30s for Yahoo to publish morning bars...")
-                time.sleep(30)
-                data = fetch_yahoo()
+        # Hard deadline: Raj wants the list by 09:55. Never start another
+        # wait/fallback after 09:53:30, so build + commit + Pages deploy
+        # still fit before 09:55.
+        deadline = now_ist.replace(hour=9, minute=53, second=30,
+                                   microsecond=0)
+        # Primary: Angel One SmartAPI (real-time, no Yahoo lag). Fall back
+        # to Yahoo if credentials/login fail, or 09:45 coverage is under
+        # 50% while there is still time before the deadline.
+        data = fetch_angel(date_str)
+        if data is not None:
+            have = coverage_0945(data, date_str)
+            print(f"Angel One 09:45 bar coverage: {have}/{len(TICKERS)}")
+            if have >= 0.5 * len(TICKERS):
+                data_source = "angelone"
+            elif is_today and now_ist.weekday() < 5 \
+                    and datetime.now(IST) >= deadline:
+                print("09:53:30 deadline hit; publishing Angel One data "
+                      "with available coverage to meet 09:55.")
+                data_source = "angelone"
+            else:
+                print("Angel One coverage too low; falling back to Yahoo.")
+                data = None
+        if data is None:
+            data = fetch_yahoo()
+            data_source = "yahoo"
+            # At 09:50 sharp the 09:45 bar may not be published yet for
+            # all stocks. Wait and refetch a few times before giving up.
+            if is_today and now_ist.weekday() < 5:
+                for wait in range(10):
+                    have = coverage_0945(data, date_str)
+                    print(f"09:45 bar coverage: {have}/{len(TICKERS)}")
+                    if have >= 0.5 * len(TICKERS):
+                        break
+                    if datetime.now(IST) >= deadline:
+                        print("09:53:30 deadline hit; publishing with "
+                              "available coverage to meet 09:55.")
+                        break
+                    print("waiting 30s for Yahoo to publish morning bars...")
+                    time.sleep(30)
+                    data = fetch_yahoo()
 
     day = build_day(data, date_str)
     print(f"{date_str}: scanned {day['scanned_count']} stocks, "
@@ -432,6 +651,7 @@ def main():
         "snapshot": snapshot,
         "scanned_count": day["scanned_count"],
         "universe_count": len(TICKERS),
+        "data_source": data_source,
         "checks": CHECKS,
         "picks": day["picks"],
     }
