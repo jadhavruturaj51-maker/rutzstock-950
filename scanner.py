@@ -609,10 +609,12 @@ def fetch_angel(date_str=None):
     # Candle-fetching all 197 stocks is too slow under Angel's rate
     # limit (live 18 Dec: 139/197 in 230s). The quote endpoint takes 50
     # tokens per request, so 4 requests screen the whole universe.
-    # Only stocks whose move can pass the scanner's move checks
-    # (0.8% <= |move| < 2.5%) need candles. The daily run starts at the
+    # Stocks moving >=0.6% need candles. There is NO upper limit:
+    # big movers (>2.8%, e.g. GODREJCP -3.3% on 18 Dec) fail the
+    # move-under-2.5% check but still rank in the top-3, so excluding
+    # them changes the list vs Yahoo. The daily run starts at the
     # 09:45 alarm and computes as of 09:50, so the quote move is a few
-    # minutes early; the 0.6%-2.8% band leaves margin both ways.
+    # minutes early; the 0.6% floor leaves margin below the 0.8% check.
     # NOTE: quote "close" is the PREVIOUS day's close.
     global ANGEL_LAST_CANDIDATES
     ANGEL_LAST_CANDIDATES = None
@@ -651,15 +653,22 @@ def fetch_angel(date_str=None):
 
     if quote_moves:
         ranked = sorted(quote_moves.items(), key=lambda kv: -kv[1])
-        candidates = [tic for tic, mv in ranked if 0.006 <= mv <= 0.028][:60]
+        in_band = [tic for tic, mv in ranked if 0.006 <= mv <= 0.028]
+        big = [tic for tic, mv in ranked if mv > 0.028]
+        # Cap 70: top 30 in-band first (the likely passers), then the
+        # biggest movers >2.8% (they rank despite failing the move
+        # check), then any remaining in-band stocks.
+        candidates = in_band[:30]
+        candidates += big[:70 - len(candidates)]
+        candidates += in_band[30:30 + (70 - len(candidates))]
         if len(candidates) < 20:
             candidates = [tic for tic, _mv in ranked[:40]]
         ANGEL_LAST_CANDIDATES = len(candidates)
         print(f"Angel One pre-screen: {len(candidates)} candidates of "
-              f"{len(TICKERS)}", flush=True)
-        # --- stage 2: candles for candidates only (~60 x 0.6s = 36s) ---
+              f"{len(TICKERS)} ({len(big)} movers >2.8%)", flush=True)
+        # --- stage 2: candles for candidates only (~70 x 0.7s = 49s) ---
         items = [(tic, tokens[tic]) for tic in candidates]
-        results = fetch_candles(items, budget_s=120.0, pacing_s=0.6,
+        results = fetch_candles(items, budget_s=140.0, pacing_s=0.7,
                                 workers=2)
     else:
         # Quote stage failed entirely: old full-universe candle fetch.
