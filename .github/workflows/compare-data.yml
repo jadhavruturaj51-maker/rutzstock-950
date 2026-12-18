@@ -1,0 +1,33 @@
+name: Compare Yahoo vs Angel One data
+
+# One-off manual comparison Raj asked for: which top-3 stocks would
+# today's 09:50 scanner produce from Yahoo data vs Angel One data?
+# Manual trigger only, read-only, commits nothing.
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install yfinance
+        run: pip install -r requirements.txt
+
+      - name: Compare Yahoo vs Angel One top-3
+        env:
+          ANGEL_API_KEY: ${{ secrets.ANGEL_API_KEY }}
+          ANGEL_CLIENT_ID: ${{ secrets.ANGEL_CLIENT_ID }}
+          ANGEL_PIN: ${{ secrets.ANGEL_PIN }}
+          ANGEL_TOTP_SECRET: ${{ secrets.ANGEL_TOTP_SECRET }}
+        run: python compare_today.py
