@@ -378,7 +378,7 @@ def _angel_symbol_variants(ticker):
 
 
 def fetch_angel(date_str=None):
-    """Fetch ~14 days of 5m bars from Angel One SmartAPI.
+    """Fetch ~7 days of 5m bars from Angel One SmartAPI.
 
     Returns {stock: {date_str: [bars...]}} like fetch_yahoo(), or None if
     credentials are missing / login or scrip master fails (caller then
@@ -436,24 +436,24 @@ def fetch_angel(date_str=None):
           + (f"; unmapped: {', '.join(unmapped)}" if unmapped else ""),
           flush=True)
 
-    # --- historical 5m candles, paced to ~100 requests/minute ---
-    # Hard 170s budget for the whole candle fetch: whatever is fetched by
+    # --- historical 5m candles, paced to ~70 requests/minute ---
+    # Hard 230s budget for the whole candle fetch: whatever is fetched by
     # then is returned and the caller's coverage logic decides on Yahoo
     # fallback. Without this, slow/timeout responses x 197 stocks x
     # retries hung a live compare run for 16+ minutes with no output.
-    # Daily run starts ~09:45-09:50 and waits until 09:51, so 170s ends
-    # ~09:53:50 at worst; the caller's 09:53:30 deadline logic then
+    # Daily run starts ~09:45-09:50 and waits until 09:51, so 230s ends
+    # ~09:54:50 at worst; the caller's 09:53:30 deadline logic then
     # publishes Angel partial (>=30 stocks) instead of starting a Yahoo
     # fallback that cannot finish by 09:55.
     end_day = (datetime.strptime(date_str, "%Y-%m-%d") if date_str
                else datetime.now(IST).replace(tzinfo=None))
-    from_str = (end_day - timedelta(days=14)).strftime("%Y-%m-%d 09:15")
+    from_str = (end_day - timedelta(days=7)).strftime("%Y-%m-%d 09:15")
     to_str = end_day.strftime("%Y-%m-%d 15:30")
     headers = _angel_headers(api_key, jwt)
     print(f"Angel One candle request: interval=FIVE_MINUTE "
           f"fromdate={from_str} todate={to_str}", flush=True)
     fetch_start = time.monotonic()
-    fetch_deadline = fetch_start + 170.0
+    fetch_deadline = fetch_start + 230.0
     pace_lock = threading.Lock()
     last_start = [0.0]
     diag_lock = threading.Lock()
@@ -477,16 +477,17 @@ def fetch_angel(date_str=None):
         # Angel reports rate limiting as HTTP 200 with status=false and
         # errorcode AB1004 (or a plain-text "exceeding access rate" body),
         # and live runs also showed HTTP 403 x110 once requests piled up.
-        # Retry ONCE, only for rate-limit/5xx (5s backoff for 403, 2s
-        # otherwise); never retry a timeout. Pacing 0.6s (~100/min) plus
-        # only 2 worker threads keeps concurrency low enough to avoid
-        # tripping the limiter in the first place.
+        # Retry ONCE, only for rate-limit/5xx (8s backoff for 403, 2s
+        # otherwise); never retry a timeout. Pacing 0.85s (~70/min) plus
+        # a single worker thread keeps concurrency low enough to avoid
+        # tripping the limiter in the first place (live 18 Dec: 2 threads
+        # at 0.6s still drew HTTP 403 x45 + AB1021).
         for attempt in range(2):
             remaining = fetch_deadline - time.monotonic()
             if remaining <= 0:
                 return ticker, [], "budget exceeded"
-            with pace_lock:  # space request starts >=0.6s apart
-                wait = last_start[0] + 0.6 - time.monotonic()
+            with pace_lock:  # space request starts >=0.85s apart
+                wait = last_start[0] + 0.85 - time.monotonic()
                 if wait > 0:
                     time.sleep(wait)
                 last_start[0] = time.monotonic()
@@ -506,7 +507,7 @@ def fetch_angel(date_str=None):
                 note_first(f"Angel One first candle response: "
                            f"HTTP {e.code} body={body!r}")
                 note_error(f"HTTP {e.code}")
-                backoff = 5.0 if e.code == 403 else 2.0
+                backoff = 8.0 if e.code == 403 else 2.0
                 if attempt == 0 and e.code in (403, 429, 500, 502, 503, 504) \
                         and time.monotonic() + backoff < fetch_deadline:
                     time.sleep(backoff)
@@ -567,7 +568,7 @@ def fetch_angel(date_str=None):
     print(f"Angel One candle progress: {done}/{len(items)} stocks, "
           f"{time.monotonic() - fetch_start:.0f}s elapsed", flush=True)
     aborted = 0
-    pool = ThreadPoolExecutor(max_workers=2)
+    pool = ThreadPoolExecutor(max_workers=1)
     try:
         futures = {pool.submit(fetch_one, item): item[0]
                    for item in items[5:]}
@@ -596,7 +597,7 @@ def fetch_angel(date_str=None):
         # capped by the 6s per-request timeout and its result is dropped.
         pool.shutdown(wait=False, cancel_futures=True)
     if aborted:
-        print(f"Angel One candle fetch budget (170s) hit: returning "
+        print(f"Angel One candle fetch budget (230s) hit: returning "
               f"{done}/{len(items)} stocks fetched, {aborted} aborted.",
               file=sys.stderr, flush=True)
 
