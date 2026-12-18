@@ -335,6 +335,7 @@ def _angel_headers(api_key, jwt=None):
         "X-ClientPublicIP": "127.0.0.1",
         "X-MACAddress": "00:00:00:00:00:00",
         "X-PrivateKey": api_key,
+        "User-Agent": "Mozilla/5.0 (compatible; RutzStockScanner/1.0)",
     }
     if jwt:
         headers["Authorization"] = "Bearer " + jwt
@@ -342,11 +343,17 @@ def _angel_headers(api_key, jwt=None):
 
 
 def _post_json(url, payload, headers, timeout=15):
+    return _post_json_status(url, payload, headers, timeout)[1]
+
+
+def _post_json_status(url, payload, headers, timeout=15):
+    """POST JSON; return (http_status, parsed_json). Raises on HTTP error
+    or unparseable body (Angel's rate-limit reply is plain text)."""
     req = urllib.request.Request(
         url, data=json.dumps(payload).encode(), headers=headers,
         method="POST")
     with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return json.loads(resp.read().decode())
+        return resp.status, json.loads(resp.read().decode())
 
 
 def _angel_symbol_variants(ticker):
@@ -433,34 +440,87 @@ def fetch_angel(date_str=None):
     from_str = (end_day - timedelta(days=14)).strftime("%Y-%m-%d 09:15")
     to_str = end_day.strftime("%Y-%m-%d 15:30")
     headers = _angel_headers(api_key, jwt)
+    print(f"Angel One candle request: interval=FIVE_MINUTE "
+          f"fromdate={from_str} todate={to_str}")
     pace_lock = threading.Lock()
     last_start = [0.0]
+    diag_lock = threading.Lock()
+    diag = {"first_printed": False, "errors": defaultdict(int)}
+
+    def note_error(key):
+        with diag_lock:
+            diag["errors"][key] += 1
 
     def fetch_one(item):
         ticker, token = item
         payload = {"exchange": "NSE", "symboltoken": str(token),
                    "interval": "FIVE_MINUTE",
                    "fromdate": from_str, "todate": to_str}
-        for attempt in range(2):
-            with pace_lock:  # space request starts >=0.34s apart
-                wait = last_start[0] + 0.34 - time.monotonic()
+        # Angel reports rate limiting as HTTP 200 with status=false and
+        # errorcode AB1004 (or a plain-text "exceeding access rate" body),
+        # so retry those too, not just HTTP errors. Pacing 0.52s keeps us
+        # under the documented 120 requests/minute historical limit
+        # (0.34s pacing = ~176/min and tripped the limiter).
+        for attempt in range(3):
+            with pace_lock:  # space request starts >=0.52s apart
+                wait = last_start[0] + 0.52 - time.monotonic()
                 if wait > 0:
                     time.sleep(wait)
                 last_start[0] = time.monotonic()
             try:
-                resp = _post_json(ANGEL_CANDLE_URL, payload, headers)
-                candles = resp.get("data") or []
-                return ticker, candles
+                status, resp = _post_json_status(ANGEL_CANDLE_URL,
+                                                 payload, headers)
             except urllib.error.HTTPError as e:
-                if attempt == 0 and e.code in (429, 500, 502, 503, 504):
-                    time.sleep(2.0)
+                body = ""
+                try:
+                    body = e.read().decode(errors="replace")[:200]
+                except Exception:
+                    pass
+                with diag_lock:
+                    if not diag["first_printed"]:
+                        diag["first_printed"] = True
+                        print(f"Angel One first candle response: "
+                              f"HTTP {e.code} body={body!r}",
+                              file=sys.stderr)
+                note_error(f"HTTP {e.code}")
+                if attempt < 2 and e.code in (429, 500, 502, 503, 504):
+                    time.sleep(2.0 * (attempt + 1))
                     continue
                 return ticker, []
-            except Exception:
-                if attempt == 0:
-                    time.sleep(2.0)
+            except Exception as e:  # incl. plain-text rate-limit body
+                with diag_lock:
+                    if not diag["first_printed"]:
+                        diag["first_printed"] = True
+                        print(f"Angel One first candle response: "
+                              f"error {type(e).__name__}: {e}",
+                              file=sys.stderr)
+                note_error(f"{type(e).__name__}: {e}"[:120])
+                if attempt < 2:
+                    time.sleep(2.0 * (attempt + 1))
                     continue
                 return ticker, []
+            candles = resp.get("data") or []
+            with diag_lock:
+                if not diag["first_printed"]:
+                    diag["first_printed"] = True
+                    print(f"Angel One first candle response: HTTP {status} "
+                          f"status={resp.get('status')} "
+                          f"message={resp.get('message')!r} "
+                          f"errorcode={resp.get('errorcode')!r} "
+                          f"candles={len(candles)}")
+            if candles:
+                return ticker, candles
+            err = (f"{resp.get('errorcode') or 'no-errorcode'}: "
+                   f"{resp.get('message') or 'empty data'}")
+            note_error(err[:120])
+            # Retry only transient/rate-limit failures; a hard auth or
+            # parameter error will fail identically for every stock.
+            if attempt < 2 and (resp.get("errorcode") in ("AB1004", "AB1009")
+                                or "rate" in err.lower()
+                                or "try after" in err.lower()):
+                time.sleep(2.0 * (attempt + 1))
+                continue
+            return ticker, []
         return ticker, []
 
     data = defaultdict(lambda: defaultdict(list))
@@ -482,6 +542,12 @@ def fetch_angel(date_str=None):
             data[stock][d].sort(key=lambda b: b["t"])
     got = sum(1 for s in TICKERS if data.get(s))
     print(f"Angel One candles: {got}/{len(TICKERS)} stocks returned data.")
+    if diag["errors"]:
+        print("Angel One candle failures by error: "
+              + "; ".join(f"{k} x{v}" for k, v in
+                          sorted(diag["errors"].items(),
+                                 key=lambda kv: -kv[1])),
+              file=sys.stderr)
     return data
 
 
