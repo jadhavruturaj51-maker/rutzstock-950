@@ -319,6 +319,162 @@
           "rank": 3
         }
       ]
+    },
+    {
+      "date": "2026-12-21",
+      "status": "no_trade",
+      "picks": [
+        {
+          "stock": "NHPC",
+          "side": "SHORT",
+          "move_pct": -2.2,
+          "passed": 12,
+          "total_checks": 13,
+          "failed": [
+            "RSI zone"
+          ],
+          "entry": 75.23,
+          "sl": 75.98,
+          "t1": 73.73,
+          "is_pick": false,
+          "rank": 1
+        },
+        {
+          "stock": "VBL",
+          "side": "SHORT",
+          "move_pct": -2.12,
+          "passed": 12,
+          "total_checks": 13,
+          "failed": [
+            "RSI zone"
+          ],
+          "entry": 428.55,
+          "sl": 432.84,
+          "t1": 419.98,
+          "is_pick": false,
+          "rank": 2
+        },
+        {
+          "stock": "NMDC",
+          "side": "SHORT",
+          "move_pct": -1.5,
+          "passed": 12,
+          "total_checks": 13,
+          "failed": [
+            "RSI zone"
+          ],
+          "entry": 65.7,
+          "sl": 66.36,
+          "t1": 64.39,
+          "is_pick": false,
+          "rank": 3
+        }
+      ],
+      "yahoo": {
+        "date": "2026-12-21",
+        "status": "no_trade",
+        "scanned_count": 197,
+        "picks": [
+          {
+            "stock": "NHPC",
+            "side": "SHORT",
+            "move_pct": -2.2,
+            "passed": 12,
+            "total_checks": 13,
+            "failed": [
+              "RSI zone"
+            ],
+            "entry": 75.23,
+            "sl": 75.98,
+            "t1": 73.73,
+            "is_pick": false,
+            "rank": 1
+          },
+          {
+            "stock": "VBL",
+            "side": "SHORT",
+            "move_pct": -2.12,
+            "passed": 12,
+            "total_checks": 13,
+            "failed": [
+              "RSI zone"
+            ],
+            "entry": 428.55,
+            "sl": 432.84,
+            "t1": 419.98,
+            "is_pick": false,
+            "rank": 2
+          },
+          {
+            "stock": "NMDC",
+            "side": "SHORT",
+            "move_pct": -1.5,
+            "passed": 12,
+            "total_checks": 13,
+            "failed": [
+              "RSI zone"
+            ],
+            "entry": 65.7,
+            "sl": 66.36,
+            "t1": 64.39,
+            "is_pick": false,
+            "rank": 3
+          }
+        ],
+        "data_source": "yahoo"
+      },
+      "angel": {
+        "date": "2026-12-21",
+        "status": "pick",
+        "scanned_count": 22,
+        "picks": [
+          {
+            "stock": "NMDC",
+            "side": "SHORT",
+            "move_pct": -1.82,
+            "passed": 13,
+            "total_checks": 13,
+            "failed": [],
+            "entry": 65.73,
+            "sl": 66.39,
+            "t1": 64.42,
+            "is_pick": true,
+            "rank": 1
+          },
+          {
+            "stock": "ULTRACEMCO",
+            "side": "SHORT",
+            "move_pct": -1.89,
+            "passed": 12,
+            "total_checks": 13,
+            "failed": [
+              "volume surge"
+            ],
+            "entry": 11890.0,
+            "sl": 12008.9,
+            "t1": 11652.2,
+            "is_pick": false,
+            "rank": 2
+          },
+          {
+            "stock": "NYKAA",
+            "side": "SHORT",
+            "move_pct": -2.13,
+            "passed": 11,
+            "total_checks": 13,
+            "failed": [
+              "volume surge",
+              "RSI zone"
+            ],
+            "entry": 376.8,
+            "sl": 380.57,
+            "t1": 369.26,
+            "is_pick": false,
+            "rank": 3
+          }
+        ],
+        "data_source": "angelone"
+      }
     }
   ]
 }
