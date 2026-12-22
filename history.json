@@ -475,6 +475,169 @@
         ],
         "data_source": "angelone"
       }
+    },
+    {
+      "date": "2026-12-22",
+      "status": "no_trade",
+      "picks": [
+        {
+          "stock": "ANGELONE",
+          "side": "SHORT",
+          "move_pct": -1.29,
+          "passed": 12,
+          "total_checks": 13,
+          "failed": [
+            "volume surge"
+          ],
+          "entry": 392.85,
+          "sl": 396.78,
+          "t1": 384.99,
+          "is_pick": false,
+          "rank": 1
+        },
+        {
+          "stock": "AARTIIND",
+          "side": "SHORT",
+          "move_pct": -2.71,
+          "passed": 11,
+          "total_checks": 13,
+          "failed": [
+            "move under 2.5%",
+            "volume surge"
+          ],
+          "entry": 449.5,
+          "sl": 454.0,
+          "t1": 440.51,
+          "is_pick": false,
+          "rank": 2
+        },
+        {
+          "stock": "CAMS",
+          "side": "SHORT",
+          "move_pct": -2.29,
+          "passed": 11,
+          "total_checks": 13,
+          "failed": [
+            "volume surge",
+            "RSI zone"
+          ],
+          "entry": 727.55,
+          "sl": 734.83,
+          "t1": 713.0,
+          "is_pick": false,
+          "rank": 3
+        }
+      ],
+      "yahoo": {
+        "date": "2026-12-22",
+        "status": "no_trade",
+        "scanned_count": 196,
+        "picks": [
+          {
+            "stock": "ANGELONE",
+            "side": "SHORT",
+            "move_pct": -1.29,
+            "passed": 12,
+            "total_checks": 13,
+            "failed": [
+              "volume surge"
+            ],
+            "entry": 392.85,
+            "sl": 396.78,
+            "t1": 384.99,
+            "is_pick": false,
+            "rank": 1
+          },
+          {
+            "stock": "AARTIIND",
+            "side": "SHORT",
+            "move_pct": -2.71,
+            "passed": 11,
+            "total_checks": 13,
+            "failed": [
+              "move under 2.5%",
+              "volume surge"
+            ],
+            "entry": 449.5,
+            "sl": 454.0,
+            "t1": 440.51,
+            "is_pick": false,
+            "rank": 2
+          },
+          {
+            "stock": "CAMS",
+            "side": "SHORT",
+            "move_pct": -2.29,
+            "passed": 11,
+            "total_checks": 13,
+            "failed": [
+              "volume surge",
+              "RSI zone"
+            ],
+            "entry": 727.55,
+            "sl": 734.83,
+            "t1": 713.0,
+            "is_pick": false,
+            "rank": 3
+          }
+        ],
+        "data_source": "yahoo"
+      },
+      "angel": {
+        "date": "2026-12-22",
+        "status": "no_trade",
+        "scanned_count": 19,
+        "picks": [
+          {
+            "stock": "DLF",
+            "side": "SHORT",
+            "move_pct": -1.87,
+            "passed": 12,
+            "total_checks": 13,
+            "failed": [
+              "volume surge"
+            ],
+            "entry": 776.3,
+            "sl": 784.06,
+            "t1": 760.77,
+            "is_pick": false,
+            "rank": 1
+          },
+          {
+            "stock": "AARTIIND",
+            "side": "SHORT",
+            "move_pct": -2.74,
+            "passed": 11,
+            "total_checks": 13,
+            "failed": [
+              "move under 2.5%",
+              "volume surge"
+            ],
+            "entry": 449.5,
+            "sl": 454.0,
+            "t1": 440.51,
+            "is_pick": false,
+            "rank": 2
+          },
+          {
+            "stock": "MPHASIS",
+            "side": "SHORT",
+            "move_pct": -2.3,
+            "passed": 11,
+            "total_checks": 13,
+            "failed": [
+              "volume surge",
+              "RSI zone"
+            ],
+            "entry": 2362.3,
+            "sl": 2385.92,
+            "t1": 2315.05,
+            "is_pick": false,
+            "rank": 3
+          }
+        ],
+        "data_source": "angelone"
+      }
     }
   ]
 }

@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "status": "no_trade",
-  "snapshot": "2026-12-21 09:53 IST",
-  "generated_at": "2026-12-21 09:53 IST",
-  "scanned_count": 197,
+  "snapshot": "2026-12-22 09:53 IST",
+  "generated_at": "2026-12-22 09:53 IST",
+  "scanned_count": 196,
   "universe_count": 197,
   "data_source": "yahoo",
   "checks": [
@@ -23,98 +23,102 @@
   ],
   "picks": [
     {
-      "stock": "NHPC",
+      "stock": "ANGELONE",
       "side": "SHORT",
-      "move_pct": -2.2,
+      "move_pct": -1.29,
       "passed": 12,
       "total_checks": 13,
       "failed": [
-        "RSI zone"
+        "volume surge"
       ],
-      "entry": 75.23,
-      "sl": 75.98,
-      "t1": 73.73,
+      "entry": 392.85,
+      "sl": 396.78,
+      "t1": 384.99,
       "is_pick": false,
       "rank": 1
     },
     {
-      "stock": "VBL",
+      "stock": "AARTIIND",
       "side": "SHORT",
-      "move_pct": -2.12,
-      "passed": 12,
+      "move_pct": -2.71,
+      "passed": 11,
       "total_checks": 13,
       "failed": [
-        "RSI zone"
+        "move under 2.5%",
+        "volume surge"
       ],
-      "entry": 428.55,
-      "sl": 432.84,
-      "t1": 419.98,
+      "entry": 449.5,
+      "sl": 454.0,
+      "t1": 440.51,
       "is_pick": false,
       "rank": 2
     },
     {
-      "stock": "NMDC",
+      "stock": "CAMS",
       "side": "SHORT",
-      "move_pct": -1.5,
-      "passed": 12,
+      "move_pct": -2.29,
+      "passed": 11,
       "total_checks": 13,
       "failed": [
+        "volume surge",
         "RSI zone"
       ],
-      "entry": 65.7,
-      "sl": 66.36,
-      "t1": 64.39,
+      "entry": 727.55,
+      "sl": 734.83,
+      "t1": 713.0,
       "is_pick": false,
       "rank": 3
     }
   ],
   "yahoo": {
-    "date": "2026-12-21",
+    "date": "2026-12-22",
     "status": "no_trade",
-    "scanned_count": 197,
+    "scanned_count": 196,
     "picks": [
       {
-        "stock": "NHPC",
+        "stock": "ANGELONE",
         "side": "SHORT",
-        "move_pct": -2.2,
+        "move_pct": -1.29,
         "passed": 12,
         "total_checks": 13,
         "failed": [
-          "RSI zone"
+          "volume surge"
         ],
-        "entry": 75.23,
-        "sl": 75.98,
-        "t1": 73.73,
+        "entry": 392.85,
+        "sl": 396.78,
+        "t1": 384.99,
         "is_pick": false,
         "rank": 1
       },
       {
-        "stock": "VBL",
+        "stock": "AARTIIND",
         "side": "SHORT",
-        "move_pct": -2.12,
-        "passed": 12,
+        "move_pct": -2.71,
+        "passed": 11,
         "total_checks": 13,
         "failed": [
-          "RSI zone"
+          "move under 2.5%",
+          "volume surge"
         ],
-        "entry": 428.55,
-        "sl": 432.84,
-        "t1": 419.98,
+        "entry": 449.5,
+        "sl": 454.0,
+        "t1": 440.51,
         "is_pick": false,
         "rank": 2
       },
       {
-        "stock": "NMDC",
+        "stock": "CAMS",
         "side": "SHORT",
-        "move_pct": -1.5,
-        "passed": 12,
+        "move_pct": -2.29,
+        "passed": 11,
         "total_checks": 13,
         "failed": [
+          "volume surge",
           "RSI zone"
         ],
-        "entry": 65.7,
-        "sl": 66.36,
-        "t1": 64.39,
+        "entry": 727.55,
+        "sl": 734.83,
+        "t1": 713.0,
         "is_pick": false,
         "rank": 3
       }
@@ -122,51 +126,54 @@
     "data_source": "yahoo"
   },
   "angel": {
-    "date": "2026-12-21",
-    "status": "pick",
-    "scanned_count": 22,
+    "date": "2026-12-22",
+    "status": "no_trade",
+    "scanned_count": 19,
     "picks": [
       {
-        "stock": "NMDC",
+        "stock": "DLF",
         "side": "SHORT",
-        "move_pct": -1.82,
-        "passed": 13,
-        "total_checks": 13,
-        "failed": [],
-        "entry": 65.73,
-        "sl": 66.39,
-        "t1": 64.42,
-        "is_pick": true,
-        "rank": 1
-      },
-      {
-        "stock": "ULTRACEMCO",
-        "side": "SHORT",
-        "move_pct": -1.89,
+        "move_pct": -1.87,
         "passed": 12,
         "total_checks": 13,
         "failed": [
           "volume surge"
         ],
-        "entry": 11890.0,
-        "sl": 12008.9,
-        "t1": 11652.2,
+        "entry": 776.3,
+        "sl": 784.06,
+        "t1": 760.77,
+        "is_pick": false,
+        "rank": 1
+      },
+      {
+        "stock": "AARTIIND",
+        "side": "SHORT",
+        "move_pct": -2.74,
+        "passed": 11,
+        "total_checks": 13,
+        "failed": [
+          "move under 2.5%",
+          "volume surge"
+        ],
+        "entry": 449.5,
+        "sl": 454.0,
+        "t1": 440.51,
         "is_pick": false,
         "rank": 2
       },
       {
-        "stock": "NYKAA",
+        "stock": "MPHASIS",
         "side": "SHORT",
-        "move_pct": -2.13,
+        "move_pct": -2.3,
         "passed": 11,
         "total_checks": 13,
         "failed": [
           "volume surge",
           "RSI zone"
         ],
-        "entry": 376.8,
-        "sl": 380.57,
-        "t1": 369.26,
+        "entry": 2362.3,
+        "sl": 2385.92,
+        "t1": 2315.05,
         "is_pick": false,
         "rank": 3
       }
