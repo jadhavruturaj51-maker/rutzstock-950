@@ -1,8 +1,8 @@
 {
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "status": "no_trade",
-  "snapshot": "2026-12-22 09:53 IST",
-  "generated_at": "2026-12-22 09:53 IST",
+  "snapshot": "2026-12-23 09:53 IST",
+  "generated_at": "2026-12-23 09:53 IST",
   "scanned_count": 196,
   "universe_count": 197,
   "data_source": "yahoo",
@@ -23,102 +23,102 @@
   ],
   "picks": [
     {
-      "stock": "ANGELONE",
-      "side": "SHORT",
-      "move_pct": -1.29,
+      "stock": "METROPOLIS",
+      "side": "LONG",
+      "move_pct": 1.99,
       "passed": 12,
       "total_checks": 13,
       "failed": [
-        "volume surge"
+        "gap agrees"
       ],
-      "entry": 392.85,
-      "sl": 396.78,
-      "t1": 384.99,
+      "entry": 670.1,
+      "sl": 663.4,
+      "t1": 683.5,
       "is_pick": false,
       "rank": 1
     },
     {
-      "stock": "AARTIIND",
-      "side": "SHORT",
-      "move_pct": -2.71,
+      "stock": "PHOENIXLTD",
+      "side": "LONG",
+      "move_pct": 3.21,
       "passed": 11,
       "total_checks": 13,
       "failed": [
         "move under 2.5%",
-        "volume surge"
+        "RSI zone"
       ],
-      "entry": 449.5,
-      "sl": 454.0,
-      "t1": 440.51,
+      "entry": 2291.2,
+      "sl": 2268.29,
+      "t1": 2337.02,
       "is_pick": false,
       "rank": 2
     },
     {
-      "stock": "CAMS",
-      "side": "SHORT",
-      "move_pct": -2.29,
+      "stock": "PFC",
+      "side": "LONG",
+      "move_pct": 2.9,
       "passed": 11,
       "total_checks": 13,
       "failed": [
-        "volume surge",
+        "move under 2.5%",
         "RSI zone"
       ],
-      "entry": 727.55,
-      "sl": 734.83,
-      "t1": 713.0,
+      "entry": 310.55,
+      "sl": 307.44,
+      "t1": 316.76,
       "is_pick": false,
       "rank": 3
     }
   ],
   "yahoo": {
-    "date": "2026-12-22",
+    "date": "2026-12-23",
     "status": "no_trade",
     "scanned_count": 196,
     "picks": [
       {
-        "stock": "ANGELONE",
-        "side": "SHORT",
-        "move_pct": -1.29,
+        "stock": "METROPOLIS",
+        "side": "LONG",
+        "move_pct": 1.99,
         "passed": 12,
         "total_checks": 13,
         "failed": [
-          "volume surge"
+          "gap agrees"
         ],
-        "entry": 392.85,
-        "sl": 396.78,
-        "t1": 384.99,
+        "entry": 670.1,
+        "sl": 663.4,
+        "t1": 683.5,
         "is_pick": false,
         "rank": 1
       },
       {
-        "stock": "AARTIIND",
-        "side": "SHORT",
-        "move_pct": -2.71,
+        "stock": "PHOENIXLTD",
+        "side": "LONG",
+        "move_pct": 3.21,
         "passed": 11,
         "total_checks": 13,
         "failed": [
           "move under 2.5%",
-          "volume surge"
+          "RSI zone"
         ],
-        "entry": 449.5,
-        "sl": 454.0,
-        "t1": 440.51,
+        "entry": 2291.2,
+        "sl": 2268.29,
+        "t1": 2337.02,
         "is_pick": false,
         "rank": 2
       },
       {
-        "stock": "CAMS",
-        "side": "SHORT",
-        "move_pct": -2.29,
+        "stock": "PFC",
+        "side": "LONG",
+        "move_pct": 2.9,
         "passed": 11,
         "total_checks": 13,
         "failed": [
-          "volume surge",
+          "move under 2.5%",
           "RSI zone"
         ],
-        "entry": 727.55,
-        "sl": 734.83,
-        "t1": 713.0,
+        "entry": 310.55,
+        "sl": 307.44,
+        "t1": 316.76,
         "is_pick": false,
         "rank": 3
       }
@@ -126,54 +126,57 @@
     "data_source": "yahoo"
   },
   "angel": {
-    "date": "2026-12-22",
+    "date": "2026-12-23",
     "status": "no_trade",
-    "scanned_count": 19,
+    "scanned_count": 28,
     "picks": [
       {
-        "stock": "DLF",
-        "side": "SHORT",
-        "move_pct": -1.87,
-        "passed": 12,
-        "total_checks": 13,
-        "failed": [
-          "volume surge"
-        ],
-        "entry": 776.3,
-        "sl": 784.06,
-        "t1": 760.77,
-        "is_pick": false,
-        "rank": 1
-      },
-      {
-        "stock": "AARTIIND",
-        "side": "SHORT",
-        "move_pct": -2.74,
+        "stock": "PHOENIXLTD",
+        "side": "LONG",
+        "move_pct": 2.87,
         "passed": 11,
         "total_checks": 13,
         "failed": [
           "move under 2.5%",
-          "volume surge"
+          "RSI zone"
         ],
-        "entry": 449.5,
-        "sl": 454.0,
-        "t1": 440.51,
+        "entry": 2291.0,
+        "sl": 2268.09,
+        "t1": 2336.82,
+        "is_pick": false,
+        "rank": 1
+      },
+      {
+        "stock": "PFC",
+        "side": "LONG",
+        "move_pct": 2.66,
+        "passed": 10,
+        "total_checks": 13,
+        "failed": [
+          "move under 2.5%",
+          "gap agrees",
+          "RSI zone"
+        ],
+        "entry": 310.55,
+        "sl": 307.44,
+        "t1": 316.76,
         "is_pick": false,
         "rank": 2
       },
       {
-        "stock": "MPHASIS",
-        "side": "SHORT",
-        "move_pct": -2.3,
-        "passed": 11,
+        "stock": "OBEROIRLTY",
+        "side": "LONG",
+        "move_pct": 2.45,
+        "passed": 10,
         "total_checks": 13,
         "failed": [
-          "volume surge",
+          "gap agrees",
+          "prev day break",
           "RSI zone"
         ],
-        "entry": 2362.3,
-        "sl": 2385.92,
-        "t1": 2315.05,
+        "entry": 1805.7,
+        "sl": 1787.64,
+        "t1": 1841.81,
         "is_pick": false,
         "rank": 3
       }

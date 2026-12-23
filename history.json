@@ -638,6 +638,172 @@
         ],
         "data_source": "angelone"
       }
+    },
+    {
+      "date": "2026-12-23",
+      "status": "no_trade",
+      "picks": [
+        {
+          "stock": "METROPOLIS",
+          "side": "LONG",
+          "move_pct": 1.99,
+          "passed": 12,
+          "total_checks": 13,
+          "failed": [
+            "gap agrees"
+          ],
+          "entry": 670.1,
+          "sl": 663.4,
+          "t1": 683.5,
+          "is_pick": false,
+          "rank": 1
+        },
+        {
+          "stock": "PHOENIXLTD",
+          "side": "LONG",
+          "move_pct": 3.21,
+          "passed": 11,
+          "total_checks": 13,
+          "failed": [
+            "move under 2.5%",
+            "RSI zone"
+          ],
+          "entry": 2291.2,
+          "sl": 2268.29,
+          "t1": 2337.02,
+          "is_pick": false,
+          "rank": 2
+        },
+        {
+          "stock": "PFC",
+          "side": "LONG",
+          "move_pct": 2.9,
+          "passed": 11,
+          "total_checks": 13,
+          "failed": [
+            "move under 2.5%",
+            "RSI zone"
+          ],
+          "entry": 310.55,
+          "sl": 307.44,
+          "t1": 316.76,
+          "is_pick": false,
+          "rank": 3
+        }
+      ],
+      "yahoo": {
+        "date": "2026-12-23",
+        "status": "no_trade",
+        "scanned_count": 196,
+        "picks": [
+          {
+            "stock": "METROPOLIS",
+            "side": "LONG",
+            "move_pct": 1.99,
+            "passed": 12,
+            "total_checks": 13,
+            "failed": [
+              "gap agrees"
+            ],
+            "entry": 670.1,
+            "sl": 663.4,
+            "t1": 683.5,
+            "is_pick": false,
+            "rank": 1
+          },
+          {
+            "stock": "PHOENIXLTD",
+            "side": "LONG",
+            "move_pct": 3.21,
+            "passed": 11,
+            "total_checks": 13,
+            "failed": [
+              "move under 2.5%",
+              "RSI zone"
+            ],
+            "entry": 2291.2,
+            "sl": 2268.29,
+            "t1": 2337.02,
+            "is_pick": false,
+            "rank": 2
+          },
+          {
+            "stock": "PFC",
+            "side": "LONG",
+            "move_pct": 2.9,
+            "passed": 11,
+            "total_checks": 13,
+            "failed": [
+              "move under 2.5%",
+              "RSI zone"
+            ],
+            "entry": 310.55,
+            "sl": 307.44,
+            "t1": 316.76,
+            "is_pick": false,
+            "rank": 3
+          }
+        ],
+        "data_source": "yahoo"
+      },
+      "angel": {
+        "date": "2026-12-23",
+        "status": "no_trade",
+        "scanned_count": 28,
+        "picks": [
+          {
+            "stock": "PHOENIXLTD",
+            "side": "LONG",
+            "move_pct": 2.87,
+            "passed": 11,
+            "total_checks": 13,
+            "failed": [
+              "move under 2.5%",
+              "RSI zone"
+            ],
+            "entry": 2291.0,
+            "sl": 2268.09,
+            "t1": 2336.82,
+            "is_pick": false,
+            "rank": 1
+          },
+          {
+            "stock": "PFC",
+            "side": "LONG",
+            "move_pct": 2.66,
+            "passed": 10,
+            "total_checks": 13,
+            "failed": [
+              "move under 2.5%",
+              "gap agrees",
+              "RSI zone"
+            ],
+            "entry": 310.55,
+            "sl": 307.44,
+            "t1": 316.76,
+            "is_pick": false,
+            "rank": 2
+          },
+          {
+            "stock": "OBEROIRLTY",
+            "side": "LONG",
+            "move_pct": 2.45,
+            "passed": 10,
+            "total_checks": 13,
+            "failed": [
+              "gap agrees",
+              "prev day break",
+              "RSI zone"
+            ],
+            "entry": 1805.7,
+            "sl": 1787.64,
+            "t1": 1841.81,
+            "is_pick": false,
+            "rank": 3
+          }
+        ],
+        "data_source": "angelone"
+      }
     }
   ]
 }
