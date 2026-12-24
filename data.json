@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "status": "no_trade",
-  "snapshot": "2026-12-23 09:53 IST",
-  "generated_at": "2026-12-23 09:53 IST",
-  "scanned_count": 196,
+  "snapshot": "2026-12-24 09:53 IST",
+  "generated_at": "2026-12-24 09:53 IST",
+  "scanned_count": 195,
   "universe_count": 197,
   "data_source": "yahoo",
   "checks": [
@@ -23,102 +23,98 @@
   ],
   "picks": [
     {
-      "stock": "METROPOLIS",
+      "stock": "MUTHOOTFIN",
       "side": "LONG",
-      "move_pct": 1.99,
+      "move_pct": 2.14,
       "passed": 12,
       "total_checks": 13,
       "failed": [
-        "gap agrees"
+        "close position"
       ],
-      "entry": 670.1,
-      "sl": 663.4,
-      "t1": 683.5,
+      "entry": 2513.9,
+      "sl": 2488.76,
+      "t1": 2564.18,
       "is_pick": false,
       "rank": 1
     },
     {
-      "stock": "PHOENIXLTD",
-      "side": "LONG",
-      "move_pct": 3.21,
-      "passed": 11,
+      "stock": "BHARTIARTL",
+      "side": "SHORT",
+      "move_pct": -1.91,
+      "passed": 12,
       "total_checks": 13,
       "failed": [
-        "move under 2.5%",
         "RSI zone"
       ],
-      "entry": 2291.2,
-      "sl": 2268.29,
-      "t1": 2337.02,
+      "entry": 1951.0,
+      "sl": 1970.51,
+      "t1": 1911.98,
       "is_pick": false,
       "rank": 2
     },
     {
-      "stock": "PFC",
-      "side": "LONG",
-      "move_pct": 2.9,
-      "passed": 11,
+      "stock": "SUPREMEIND",
+      "side": "SHORT",
+      "move_pct": -1.67,
+      "passed": 12,
       "total_checks": 13,
       "failed": [
-        "move under 2.5%",
-        "RSI zone"
+        "volume surge"
       ],
-      "entry": 310.55,
-      "sl": 307.44,
-      "t1": 316.76,
+      "entry": 2906.7,
+      "sl": 2935.77,
+      "t1": 2848.57,
       "is_pick": false,
       "rank": 3
     }
   ],
   "yahoo": {
-    "date": "2026-12-23",
+    "date": "2026-12-24",
     "status": "no_trade",
-    "scanned_count": 196,
+    "scanned_count": 195,
     "picks": [
       {
-        "stock": "METROPOLIS",
+        "stock": "MUTHOOTFIN",
         "side": "LONG",
-        "move_pct": 1.99,
+        "move_pct": 2.14,
         "passed": 12,
         "total_checks": 13,
         "failed": [
-          "gap agrees"
+          "close position"
         ],
-        "entry": 670.1,
-        "sl": 663.4,
-        "t1": 683.5,
+        "entry": 2513.9,
+        "sl": 2488.76,
+        "t1": 2564.18,
         "is_pick": false,
         "rank": 1
       },
       {
-        "stock": "PHOENIXLTD",
-        "side": "LONG",
-        "move_pct": 3.21,
-        "passed": 11,
+        "stock": "BHARTIARTL",
+        "side": "SHORT",
+        "move_pct": -1.91,
+        "passed": 12,
         "total_checks": 13,
         "failed": [
-          "move under 2.5%",
           "RSI zone"
         ],
-        "entry": 2291.2,
-        "sl": 2268.29,
-        "t1": 2337.02,
+        "entry": 1951.0,
+        "sl": 1970.51,
+        "t1": 1911.98,
         "is_pick": false,
         "rank": 2
       },
       {
-        "stock": "PFC",
-        "side": "LONG",
-        "move_pct": 2.9,
-        "passed": 11,
+        "stock": "SUPREMEIND",
+        "side": "SHORT",
+        "move_pct": -1.67,
+        "passed": 12,
         "total_checks": 13,
         "failed": [
-          "move under 2.5%",
-          "RSI zone"
+          "volume surge"
         ],
-        "entry": 310.55,
-        "sl": 307.44,
-        "t1": 316.76,
+        "entry": 2906.7,
+        "sl": 2935.77,
+        "t1": 2848.57,
         "is_pick": false,
         "rank": 3
       }
@@ -126,57 +122,55 @@
     "data_source": "yahoo"
   },
   "angel": {
-    "date": "2026-12-23",
+    "date": "2026-12-24",
     "status": "no_trade",
-    "scanned_count": 28,
+    "scanned_count": 20,
     "picks": [
       {
-        "stock": "PHOENIXLTD",
+        "stock": "MUTHOOTFIN",
         "side": "LONG",
-        "move_pct": 2.87,
+        "move_pct": 2.61,
         "passed": 11,
         "total_checks": 13,
         "failed": [
           "move under 2.5%",
-          "RSI zone"
+          "close position"
         ],
-        "entry": 2291.0,
-        "sl": 2268.09,
-        "t1": 2336.82,
+        "entry": 2513.6,
+        "sl": 2488.46,
+        "t1": 2563.87,
         "is_pick": false,
         "rank": 1
       },
       {
-        "stock": "PFC",
-        "side": "LONG",
-        "move_pct": 2.66,
-        "passed": 10,
+        "stock": "BIOCON",
+        "side": "SHORT",
+        "move_pct": -1.68,
+        "passed": 11,
         "total_checks": 13,
         "failed": [
-          "move under 2.5%",
-          "gap agrees",
-          "RSI zone"
+          "volume surge",
+          "range expansion"
         ],
-        "entry": 310.55,
-        "sl": 307.44,
-        "t1": 316.76,
+        "entry": 420.3,
+        "sl": 424.5,
+        "t1": 411.89,
         "is_pick": false,
         "rank": 2
       },
       {
-        "stock": "OBEROIRLTY",
-        "side": "LONG",
-        "move_pct": 2.45,
-        "passed": 10,
+        "stock": "WIPRO",
+        "side": "SHORT",
+        "move_pct": -1.13,
+        "passed": 11,
         "total_checks": 13,
         "failed": [
-          "gap agrees",
-          "prev day break",
-          "RSI zone"
+          "volume surge",
+          "range expansion"
         ],
-        "entry": 1805.7,
-        "sl": 1787.64,
-        "t1": 1841.81,
+        "entry": 184.95,
+        "sl": 186.8,
+        "t1": 181.25,
         "is_pick": false,
         "rank": 3
       }

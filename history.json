@@ -804,6 +804,166 @@
         ],
         "data_source": "angelone"
       }
+    },
+    {
+      "date": "2026-12-24",
+      "status": "no_trade",
+      "picks": [
+        {
+          "stock": "MUTHOOTFIN",
+          "side": "LONG",
+          "move_pct": 2.14,
+          "passed": 12,
+          "total_checks": 13,
+          "failed": [
+            "close position"
+          ],
+          "entry": 2513.9,
+          "sl": 2488.76,
+          "t1": 2564.18,
+          "is_pick": false,
+          "rank": 1
+        },
+        {
+          "stock": "BHARTIARTL",
+          "side": "SHORT",
+          "move_pct": -1.91,
+          "passed": 12,
+          "total_checks": 13,
+          "failed": [
+            "RSI zone"
+          ],
+          "entry": 1951.0,
+          "sl": 1970.51,
+          "t1": 1911.98,
+          "is_pick": false,
+          "rank": 2
+        },
+        {
+          "stock": "SUPREMEIND",
+          "side": "SHORT",
+          "move_pct": -1.67,
+          "passed": 12,
+          "total_checks": 13,
+          "failed": [
+            "volume surge"
+          ],
+          "entry": 2906.7,
+          "sl": 2935.77,
+          "t1": 2848.57,
+          "is_pick": false,
+          "rank": 3
+        }
+      ],
+      "yahoo": {
+        "date": "2026-12-24",
+        "status": "no_trade",
+        "scanned_count": 195,
+        "picks": [
+          {
+            "stock": "MUTHOOTFIN",
+            "side": "LONG",
+            "move_pct": 2.14,
+            "passed": 12,
+            "total_checks": 13,
+            "failed": [
+              "close position"
+            ],
+            "entry": 2513.9,
+            "sl": 2488.76,
+            "t1": 2564.18,
+            "is_pick": false,
+            "rank": 1
+          },
+          {
+            "stock": "BHARTIARTL",
+            "side": "SHORT",
+            "move_pct": -1.91,
+            "passed": 12,
+            "total_checks": 13,
+            "failed": [
+              "RSI zone"
+            ],
+            "entry": 1951.0,
+            "sl": 1970.51,
+            "t1": 1911.98,
+            "is_pick": false,
+            "rank": 2
+          },
+          {
+            "stock": "SUPREMEIND",
+            "side": "SHORT",
+            "move_pct": -1.67,
+            "passed": 12,
+            "total_checks": 13,
+            "failed": [
+              "volume surge"
+            ],
+            "entry": 2906.7,
+            "sl": 2935.77,
+            "t1": 2848.57,
+            "is_pick": false,
+            "rank": 3
+          }
+        ],
+        "data_source": "yahoo"
+      },
+      "angel": {
+        "date": "2026-12-24",
+        "status": "no_trade",
+        "scanned_count": 20,
+        "picks": [
+          {
+            "stock": "MUTHOOTFIN",
+            "side": "LONG",
+            "move_pct": 2.61,
+            "passed": 11,
+            "total_checks": 13,
+            "failed": [
+              "move under 2.5%",
+              "close position"
+            ],
+            "entry": 2513.6,
+            "sl": 2488.46,
+            "t1": 2563.87,
+            "is_pick": false,
+            "rank": 1
+          },
+          {
+            "stock": "BIOCON",
+            "side": "SHORT",
+            "move_pct": -1.68,
+            "passed": 11,
+            "total_checks": 13,
+            "failed": [
+              "volume surge",
+              "range expansion"
+            ],
+            "entry": 420.3,
+            "sl": 424.5,
+            "t1": 411.89,
+            "is_pick": false,
+            "rank": 2
+          },
+          {
+            "stock": "WIPRO",
+            "side": "SHORT",
+            "move_pct": -1.13,
+            "passed": 11,
+            "total_checks": 13,
+            "failed": [
+              "volume surge",
+              "range expansion"
+            ],
+            "entry": 184.95,
+            "sl": 186.8,
+            "t1": 181.25,
+            "is_pick": false,
+            "rank": 3
+          }
+        ],
+        "data_source": "angelone"
+      }
     }
   ]
 }
