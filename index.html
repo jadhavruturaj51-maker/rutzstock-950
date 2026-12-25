@@ -52,6 +52,21 @@
     <tbody id="historyBody"></tbody>
   </table></div>
 
+
+  <h2>Options Combinations — paper test (daily result)</h2>
+  <div class="snapshot">
+    Stocks: Yahoo scanner top-3 (9:50 list) · LONG = Call (CE), SHORT = Put (PE) · ATM strike<br>
+    Budget: Rs15,000 premium per stock · Rs45,000/day · Entry: 10:30 AM<br>
+    <b>Combination A:</b> Exit 12:45 PM · SL Rs2,500 · +Rs1,500 profit disla ki CTC · Target nahi<br>
+    <b>Combination B:</b> Exit 3:15 PM · SL Rs2,500 · +Rs5,000 profit disla ki CTC · Target Rs15,000<br>
+    Premium andaje (estimated) ahe — paper test only, khare paise nahi.
+  </div>
+  <div class="status" id="comboStatus"></div>
+  <div class="scroll"><table>
+    <thead><tr><th>DATE</th><th>A (12:45)</th><th>B (3:15)</th><th>A EKUN</th><th>B EKUN</th></tr></thead>
+    <tbody id="comboBody"></tbody>
+  </table></div>
+
   <div id="backtestSection" class="hidden">
     <h2>Backtest — last 1 month</h2>
     <div class="snapshot" id="backtestSummary"></div>
@@ -159,6 +174,28 @@ function renderBacktest(bt) {
   $("backtestSection").classList.remove("hidden");
 }
 
+
+function renderCombo(combo) {
+  const days = (combo.days || []).slice().sort((a, b) => a.date.localeCompare(b.date));
+  let cumA = 0, cumB = 0, html = "";
+  const rows = days.map(day => {
+    cumA += day.a_total; cumB += day.b_total;
+    return {date: day.date, a: day.a_total, b: day.b_total, cumA, cumB};
+  }).reverse();
+  const money = v => (v > 0 ? "+" : "") + v.toLocaleString("en-IN");
+  const cls = v => v > 0 ? "win" : (v < 0 ? "loss" : "");
+  for (const r of rows) {
+    html += "<tr><td>" + r.date + "</td>" +
+      "<td class='" + cls(r.a) + "'>" + money(r.a) + "</td>" +
+      "<td class='" + cls(r.b) + "'>" + money(r.b) + "</td>" +
+      "<td class='" + cls(r.cumA) + "'>" + money(r.cumA) + "</td>" +
+      "<td class='" + cls(r.cumB) + "'>" + money(r.cumB) + "</td></tr>";
+  }
+  $("comboBody").innerHTML = html || "<tr><td colspan='5'>Paper test Somvar pasun suru — result roj dupari update hoil.</td></tr>";
+  if (days.length)
+    $("comboStatus").textContent = days.length + " divas · A ekun " + money(cumA) + " · B ekun " + money(cumB);
+}
+
 async function loadData() {
   const bust = "?t=" + Date.now();
   try {
@@ -171,6 +208,10 @@ async function loadData() {
     const hist = await (await fetch("history.json" + bust)).json();
     renderHistory(hist);
   } catch (e) { /* history optional */ }
+  try {
+    const combo = await (await fetch("combo.json" + bust)).json();
+    renderCombo(combo);
+  } catch (e) { /* combo optional */ }
   try {
     const bt = await (await fetch("backtest.json" + bust)).json();
     renderBacktest(bt);
