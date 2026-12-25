@@ -42,11 +42,6 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Run 09:50 scanner
-        env:
-          ANGEL_API_KEY: ${{ secrets.ANGEL_API_KEY }}
-          ANGEL_CLIENT_ID: ${{ secrets.ANGEL_CLIENT_ID }}
-          ANGEL_PIN: ${{ secrets.ANGEL_PIN }}
-          ANGEL_TOTP_SECRET: ${{ secrets.ANGEL_TOTP_SECRET }}
         run: python scanner.py
 
       - name: Commit results if changed
