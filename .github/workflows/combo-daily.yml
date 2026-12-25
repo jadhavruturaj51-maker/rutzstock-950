@@ -1,0 +1,41 @@
+name: Options combo daily result
+
+on:
+  schedule:
+    # 15:20 IST = 09:50 UTC, Monday-Friday. Extra trigger 15:40 IST backup.
+    - cron: '50 9 * * 1-5'
+    - cron: '10 10 * * 1-5'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: combo-daily
+  cancel-in-progress: false
+
+jobs:
+  combo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: Install yfinance
+        run: pip install -r requirements.txt
+      - name: Compute combo result
+        run: python combo.py
+      - name: Commit combo.json if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add combo.json
+          if git diff --cached --quiet; then
+            echo "No change."
+          else
+            git commit -m "Combo result $(date -u +%F)"
+            git push
+          fi
