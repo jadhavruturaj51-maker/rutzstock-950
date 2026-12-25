@@ -46,13 +46,6 @@
     <tbody id="yahooBody"></tbody>
   </table></div>
 
-  <h2>History — past lists</h2>
-  <div class="scroll"><table>
-    <thead><tr><th>DATE</th><th>YAHOO PICKS</th></tr></thead>
-    <tbody id="historyBody"></tbody>
-  </table></div>
-
-
   <h2>Options Combinations — paper test (daily result)</h2>
   <div class="snapshot">
     Stocks: Yahoo scanner top-3 (9:50 list) · LONG = Call (CE), SHORT = Put (PE) · ATM strike<br>
@@ -67,14 +60,7 @@
     <tbody id="comboBody"></tbody>
   </table></div>
 
-  <div id="backtestSection" class="hidden">
-    <h2>Backtest — last 1 month</h2>
-    <div class="snapshot" id="backtestSummary"></div>
-    <div class="scroll"><table>
-      <thead><tr><th>DATE</th><th>STOCK</th><th>SIDE</th><th>PASSED</th><th>RESULT%</th></tr></thead>
-      <tbody id="backtestBody"></tbody>
-    </table></div>
-  </div>
+  <h2><a href="history.html" style="color:#d4af37">History &amp; Backtest — pudhcha page &rarr;</a></h2>
 
   <p class="disclaimer">own risk, not advice. This scan is for information only;
   the decisions and the losses are yours. Reference levels only (entry = 09:50
@@ -139,42 +125,6 @@ function picksCell(section) {
   return (lines || "no picks") + label;
 }
 
-function renderHistory(hist) {
-  const days = (hist.days || []).slice().sort((a, b) => b.date.localeCompare(a.date));
-  let html = "";
-  for (const day of days) {
-    const yahoo = day.yahoo || day;
-    html += "<tr><td>" + day.date + "</td>" +
-      "<td>" + picksCell(yahoo) + "</td></tr>";
-  }
-  $("historyBody").innerHTML = html || "<tr><td colspan='2'>No history yet.</td></tr>";
-}
-
-function renderBacktest(bt) {
-  const s = bt.summary || {};
-  $("backtestSummary").textContent =
-    bt.from + " to " + bt.to + " · " + s.days + " days · " +
-    s.pick_days + " pick days · win " + s.win_pct + "% · avg " +
-    fmtMove(s.avg_result_pct) + "/pick · " + s.note;
-  const days = (bt.days || []).slice().sort((a, b) => b.date.localeCompare(a.date));
-  let html = "";
-  for (const day of days) {
-    const dayLabel = day.date + (day.status === "pick"
-      ? ' <span class="pick">PICK</span>' : "");
-    for (const p of day.top3 || []) {
-      html += "<tr><td>" + dayLabel + "</td>" +
-        "<td><span class='stock'>" + p.stock + "</span></td>" +
-        "<td>" + sideCell(p.side) + "</td>" +
-        "<td>" + p.passed + "</td>" +
-        "<td class='" + (p.win ? "win" : "loss") + "'>" +
-          fmtMove(p.result_pct) + "</td></tr>";
-    }
-  }
-  $("backtestBody").innerHTML = html;
-  $("backtestSection").classList.remove("hidden");
-}
-
-
 function renderCombo(combo) {
   const days = (combo.days || []).slice().sort((a, b) => a.date.localeCompare(b.date));
   let cumA = 0, cumB = 0, html = "";
@@ -205,17 +155,9 @@ async function loadData() {
     $("snapshot").textContent = "No data yet — first run pending.";
   }
   try {
-    const hist = await (await fetch("history.json" + bust)).json();
-    renderHistory(hist);
-  } catch (e) { /* history optional */ }
-  try {
     const combo = await (await fetch("combo.json" + bust)).json();
     renderCombo(combo);
   } catch (e) { /* combo optional */ }
-  try {
-    const bt = await (await fetch("backtest.json" + bust)).json();
-    renderBacktest(bt);
-  } catch (e) { /* backtest optional — section stays hidden */ }
 }
 
 loadData();

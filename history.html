@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rutz criteria — History & Backtest</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.png">
+<meta name="theme-color" content="#0b1220">
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+         background:#0b1220; color:#e8e4d8; }
+  .wrap { max-width: 1200px; margin: 0 auto; padding: 24px 24px 40px; }
+  h1 { font-size: 1.35rem; color:#d4af37; margin: 6px 0 4px; }
+  h2 { font-size: 1.05rem; color:#d4af37; margin: 28px 0 8px; }
+  .snapshot { color:#9aa3b2; font-size:.85rem; margin-bottom: 6px; }
+  .status { font-weight:600; }
+  .pick { color:#7bd88a; } .notrade { color:#e0a458; }
+  table { width:100%; border-collapse: collapse; font-size:.92rem; }
+  th { text-align:left; color:#9aa3b2; font-weight:600; padding:8px 6px;
+       border-bottom:1px solid #26314a; }
+  td { padding:9px 6px; border-bottom:1px solid #1b2438; vertical-align:top; }
+  .stock { font-weight:700; }
+  .failed { color:#9aa3b2; font-size:.8rem; margin-top:2px; }
+  .long { color:#7bd88a; font-weight:600; }
+  .short { color:#e57373; font-weight:600; }
+  .win { color:#7bd88a; font-weight:600; }
+  .loss { color:#e57373; font-weight:600; }
+  .levels { white-space:nowrap; font-size:.88rem; }
+  .scroll { overflow-x:auto; }
+  .disclaimer { margin-top:36px; color:#9aa3b2; font-size:.8rem; line-height:1.5; }
+  .hidden { display:none !important; }
+</style>
+</head>
+<body>
+
+<div id="app" class="wrap">
+  <h1>Rutz criteria — History &amp; Backtest</h1>
+  <div class="snapshot"><a href="index.html" style="color:#d4af37">&larr; Main page (today stocks + paper trade)</a></div>
+
+  <h2>History — past lists</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>DATE</th><th>YAHOO PICKS</th></tr></thead>
+    <tbody id="historyBody"></tbody>
+  </table></div>
+
+  <div id="backtestSection" class="hidden">
+    <h2>Backtest — last 1 month</h2>
+    <div class="snapshot" id="backtestSummary"></div>
+    <div class="scroll"><table>
+      <thead><tr><th>DATE</th><th>STOCK</th><th>SIDE</th><th>PASSED</th><th>RESULT%</th></tr></thead>
+      <tbody id="backtestBody"></tbody>
+    </table></div>
+  </div>
+
+  <p class="disclaimer">own risk, not advice. Paper-test first; no result is guaranteed.</p>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+function fmtMove(m) { return (m > 0 ? "+" : "") + Number(m).toFixed(2) + "%"; }
+function sideCell(side) {
+  return '<span class="' + (side === "LONG" ? "long" : "short") + '">' + side + "</span>";
+}
+function picksCell(section) {
+  if (!section || section.status === "unavailable")
+    return '<span class="notrade">unavailable</span>';
+  const label = section.status === "pick" ? ' <span class="pick">PICK</span>' : "";
+  const lines = (section.picks || []).map(p =>
+    "<span class='stock'>" + p.stock + "</span> " + sideCell(p.side) +
+    " " + fmtMove(p.move_pct) + " · " + p.passed + "/" + p.total_checks
+  ).join("<br>");
+  return (lines || "no picks") + label;
+}
+function renderHistory(hist) {
+  const days = (hist.days || []).slice().sort((a, b) => b.date.localeCompare(a.date));
+  let html = "";
+  for (const day of days) {
+    const yahoo = day.yahoo || day;
+    html += "<tr><td>" + day.date + "</td><td>" + picksCell(yahoo) + "</td></tr>";
+  }
+  $("historyBody").innerHTML = html || "<tr><td colspan='2'>No history yet.</td></tr>";
+}
+function renderBacktest(bt) {
+  const s = bt.summary || {};
+  $("backtestSummary").textContent =
+    (bt.from || "") + " to " + (bt.to || "") + " · " + (s.days ?? "?") + " days · " +
+    (s.pick_days ?? "?") + " pick days · win " + (s.win_pct ?? "?") +
+    "% · avg " + (s.avg_result_pct ?? "?") + "% · " + (s.note || "");
+  let html = "";
+  for (const day of (bt.days || []).slice().reverse()) {
+    for (const p of (day.top3 || [])) {
+      html += "<tr><td>" + day.date + "</td>" +
+        "<td><span class='stock'>" + p.stock + "</span></td>" +
+        "<td>" + sideCell(p.side) + "</td>" +
+        "<td>" + p.passed + "</td>" +
+        "<td class='" + (p.win ? "win" : "loss") + "'>" + fmtMove(p.result_pct) + "</td></tr>";
+    }
+  }
+  $("backtestBody").innerHTML = html;
+  $("backtestSection").classList.remove("hidden");
+}
+async function loadData() {
+  const bust = "?t=" + Date.now();
+  try { renderHistory(await (await fetch("history.json" + bust)).json()); } catch (e) {}
+  try { renderBacktest(await (await fetch("backtest.json" + bust)).json()); } catch (e) {}
+}
+loadData();
+</script>
+</body>
+</html>
