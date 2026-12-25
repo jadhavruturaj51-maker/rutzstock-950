@@ -50,7 +50,7 @@
   <div class="snapshot" style="font-size:.95rem;line-height:1.7">
     <b>Stocks:</b> Yahoo scanner top-3 (9:50 list)<br>
     <b>Option:</b> LONG = Call (CE) · SHORT = Put (PE) · ATM strike<br>
-    <b>Budget:</b> Rs15,000 premium pratyek stock · roj Rs45,000<br>
+    <b>Budget:</b> Rs15,000 premium per stock · Rs45,000 per day<br>
     <b>Entry:</b> 10:30 AM
   </div>
   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin:16px 0">
@@ -59,8 +59,8 @@
       <table style="font-size:1rem">
         <tr><td>Exit</td><td style="text-align:right;font-weight:700">12:45 PM</td></tr>
         <tr><td>Stoploss</td><td style="text-align:right;font-weight:700">Rs2,500</td></tr>
-        <tr><td>CTC</td><td style="text-align:right;font-weight:700">+Rs1,500 profit var</td></tr>
-        <tr><td>Target</td><td style="text-align:right;font-weight:700">Nahi</td></tr>
+        <tr><td>CTC</td><td style="text-align:right;font-weight:700">at +Rs1,500 profit</td></tr>
+        <tr><td>Target</td><td style="text-align:right;font-weight:700">None</td></tr>
       </table>
     </div>
     <div style="border:2px solid #7bd88a;border-radius:12px;padding:18px;background:#101a30">
@@ -68,20 +68,20 @@
       <table style="font-size:1rem">
         <tr><td>Exit</td><td style="text-align:right;font-weight:700">3:15 PM</td></tr>
         <tr><td>Stoploss</td><td style="text-align:right;font-weight:700">Rs2,500</td></tr>
-        <tr><td>CTC</td><td style="text-align:right;font-weight:700">+Rs5,000 profit var</td></tr>
+        <tr><td>CTC</td><td style="text-align:right;font-weight:700">at +Rs5,000 profit</td></tr>
         <tr><td>Target</td><td style="text-align:right;font-weight:700">Rs15,000</td></tr>
       </table>
     </div>
   </div>
-  <div class="snapshot">Premium andaje (estimated) ahe — paper test only, khare paise nahi.</div>
+  <div class="snapshot">Premium is estimated — paper test only, no real money.</div>
   <h2>Daily Result</h2>
   <div class="status" id="comboStatus"></div>
   <div class="scroll"><table>
-    <thead><tr><th>DATE</th><th>A (12:45)</th><th>B (3:15)</th><th>A EKUN</th><th>B EKUN</th></tr></thead>
+    <thead><tr><th>DATE</th><th>A (12:45)</th><th>B (3:15)</th><th>A TOTAL</th><th>B TOTAL</th></tr></thead>
     <tbody id="comboBody"></tbody>
   </table></div>
 
-  <h2><a href="history.html" style="color:#d4af37">History &amp; Backtest — pudhcha page &rarr;</a></h2>
+  <h2><a href="history.html" style="color:#d4af37">History &amp; Backtest &rarr;</a></h2>
 
   <p class="disclaimer">own risk, not advice. This scan is for information only;
   the decisions and the losses are yours. Reference levels only (entry = 09:50
@@ -162,9 +162,9 @@ function renderCombo(combo) {
       "<td class='" + cls(r.cumA) + "'>" + money(r.cumA) + "</td>" +
       "<td class='" + cls(r.cumB) + "'>" + money(r.cumB) + "</td></tr>";
   }
-  $("comboBody").innerHTML = html || "<tr><td colspan='5'>Paper test Somvar pasun suru — result roj dupari update hoil.</td></tr>";
+  $("comboBody").innerHTML = html || "<tr><td colspan='5'>Paper test starts Monday — results update daily after market close.</td></tr>";
   if (days.length)
-    $("comboStatus").textContent = days.length + " divas · A ekun " + money(cumA) + " · B ekun " + money(cumB);
+    $("comboStatus").textContent = days.length + " days · A total " + money(cumA) + " · B total " + money(cumB);
 }
 
 async function loadData() {
