@@ -46,16 +46,9 @@
     <tbody id="yahooBody"></tbody>
   </table></div>
 
-  <h2>Angel One Scanner — today / latest run</h2>
-  <div class="status" id="angelStatus"></div>
+  <h2>History — past lists</h2>
   <div class="scroll"><table>
-    <thead><tr><th>STOCK</th><th>SIDE</th><th>MOVE</th><th>PASSED</th><th>REF LEVELS</th></tr></thead>
-    <tbody id="angelBody"></tbody>
-  </table></div>
-
-  <h2>History — past lists (Yahoo vs Angel One)</h2>
-  <div class="scroll"><table>
-    <thead><tr><th>DATE</th><th>YAHOO PICKS</th><th>ANGEL ONE PICKS</th></tr></thead>
+    <thead><tr><th>DATE</th><th>YAHOO PICKS</th></tr></thead>
     <tbody id="historyBody"></tbody>
   </table></div>
 
@@ -82,8 +75,7 @@ function sideCell(side) {
 }
 
 function sectionOf(data, key) {
-  // New data.json carries yahoo/angel objects; old files only have
-  // top-level Yahoo fields and no Angel section.
+  // data.json carries a yahoo object; old files only have top-level fields.
   if (data[key]) return data[key];
   if (key === "yahoo") return data;
   return null;
@@ -116,9 +108,8 @@ function renderSection(section, statusId, bodyId) {
 function renderToday(data) {
   $("snapshot").textContent =
     "Data snapshot: " + (data.generated_at || data.snapshot || data.date) +
-    " · as of 09:50 IST · Yahoo and Angel One scanners run separately";
+    " · as of 09:50 IST";
   renderSection(sectionOf(data, "yahoo"), "yahooStatus", "yahooBody");
-  renderSection(sectionOf(data, "angel"), "angelStatus", "angelBody");
 }
 
 function picksCell(section) {
@@ -137,13 +128,11 @@ function renderHistory(hist) {
   const days = (hist.days || []).slice().sort((a, b) => b.date.localeCompare(a.date));
   let html = "";
   for (const day of days) {
-    // Old entries have only top-level Yahoo picks, no angel object.
     const yahoo = day.yahoo || day;
     html += "<tr><td>" + day.date + "</td>" +
-      "<td>" + picksCell(yahoo) + "</td>" +
-      "<td>" + picksCell(day.angel || null) + "</td></tr>";
+      "<td>" + picksCell(yahoo) + "</td></tr>";
   }
-  $("historyBody").innerHTML = html || "<tr><td colspan='3'>No history yet.</td></tr>";
+  $("historyBody").innerHTML = html || "<tr><td colspan='2'>No history yet.</td></tr>";
 }
 
 function renderBacktest(bt) {
