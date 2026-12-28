@@ -964,6 +964,114 @@
         ],
         "data_source": "angelone"
       }
+    },
+    {
+      "date": "2026-12-28",
+      "status": "no_trade",
+      "picks": [
+        {
+          "stock": "JUBLFOOD",
+          "side": "SHORT",
+          "move_pct": -1.08,
+          "passed": 12,
+          "total_checks": 13,
+          "failed": [
+            "bar majority"
+          ],
+          "entry": 409.0,
+          "sl": 413.09,
+          "t1": 400.82,
+          "is_pick": false,
+          "rank": 1
+        },
+        {
+          "stock": "ZEEL",
+          "side": "SHORT",
+          "move_pct": -2.65,
+          "passed": 11,
+          "total_checks": 13,
+          "failed": [
+            "move under 2.5%",
+            "RSI zone"
+          ],
+          "entry": 57.73,
+          "sl": 58.31,
+          "t1": 56.58,
+          "is_pick": false,
+          "rank": 2
+        },
+        {
+          "stock": "SAIL",
+          "side": "SHORT",
+          "move_pct": -2.06,
+          "passed": 11,
+          "total_checks": 13,
+          "failed": [
+            "volume surge",
+            "RSI zone"
+          ],
+          "entry": 149.8,
+          "sl": 151.3,
+          "t1": 146.8,
+          "is_pick": false,
+          "rank": 3
+        }
+      ],
+      "yahoo": {
+        "date": "2026-12-28",
+        "status": "no_trade",
+        "scanned_count": 193,
+        "picks": [
+          {
+            "stock": "JUBLFOOD",
+            "side": "SHORT",
+            "move_pct": -1.08,
+            "passed": 12,
+            "total_checks": 13,
+            "failed": [
+              "bar majority"
+            ],
+            "entry": 409.0,
+            "sl": 413.09,
+            "t1": 400.82,
+            "is_pick": false,
+            "rank": 1
+          },
+          {
+            "stock": "ZEEL",
+            "side": "SHORT",
+            "move_pct": -2.65,
+            "passed": 11,
+            "total_checks": 13,
+            "failed": [
+              "move under 2.5%",
+              "RSI zone"
+            ],
+            "entry": 57.73,
+            "sl": 58.31,
+            "t1": 56.58,
+            "is_pick": false,
+            "rank": 2
+          },
+          {
+            "stock": "SAIL",
+            "side": "SHORT",
+            "move_pct": -2.06,
+            "passed": 11,
+            "total_checks": 13,
+            "failed": [
+              "volume surge",
+              "RSI zone"
+            ],
+            "entry": 149.8,
+            "sl": 151.3,
+            "t1": 146.8,
+            "is_pick": false,
+            "rank": 3
+          }
+        ],
+        "data_source": "yahoo"
+      }
     }
   ]
 }

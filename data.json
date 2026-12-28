@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-24",
+  "date": "2026-12-28",
   "status": "no_trade",
-  "snapshot": "2026-12-24 09:53 IST",
-  "generated_at": "2026-12-24 09:53 IST",
-  "scanned_count": 195,
+  "snapshot": "2026-12-28 09:51 IST",
+  "generated_at": "2026-12-28 09:51 IST",
+  "scanned_count": 193,
   "universe_count": 197,
   "data_source": "yahoo",
   "checks": [
@@ -23,158 +23,106 @@
   ],
   "picks": [
     {
-      "stock": "MUTHOOTFIN",
-      "side": "LONG",
-      "move_pct": 2.14,
+      "stock": "JUBLFOOD",
+      "side": "SHORT",
+      "move_pct": -1.08,
       "passed": 12,
       "total_checks": 13,
       "failed": [
-        "close position"
+        "bar majority"
       ],
-      "entry": 2513.9,
-      "sl": 2488.76,
-      "t1": 2564.18,
+      "entry": 409.0,
+      "sl": 413.09,
+      "t1": 400.82,
       "is_pick": false,
       "rank": 1
     },
     {
-      "stock": "BHARTIARTL",
+      "stock": "ZEEL",
       "side": "SHORT",
-      "move_pct": -1.91,
-      "passed": 12,
+      "move_pct": -2.65,
+      "passed": 11,
       "total_checks": 13,
       "failed": [
+        "move under 2.5%",
         "RSI zone"
       ],
-      "entry": 1951.0,
-      "sl": 1970.51,
-      "t1": 1911.98,
+      "entry": 57.73,
+      "sl": 58.31,
+      "t1": 56.58,
       "is_pick": false,
       "rank": 2
     },
     {
-      "stock": "SUPREMEIND",
+      "stock": "SAIL",
       "side": "SHORT",
-      "move_pct": -1.67,
-      "passed": 12,
+      "move_pct": -2.06,
+      "passed": 11,
       "total_checks": 13,
       "failed": [
-        "volume surge"
+        "volume surge",
+        "RSI zone"
       ],
-      "entry": 2906.7,
-      "sl": 2935.77,
-      "t1": 2848.57,
+      "entry": 149.8,
+      "sl": 151.3,
+      "t1": 146.8,
       "is_pick": false,
       "rank": 3
     }
   ],
   "yahoo": {
-    "date": "2026-12-24",
+    "date": "2026-12-28",
     "status": "no_trade",
-    "scanned_count": 195,
+    "scanned_count": 193,
     "picks": [
       {
-        "stock": "MUTHOOTFIN",
-        "side": "LONG",
-        "move_pct": 2.14,
+        "stock": "JUBLFOOD",
+        "side": "SHORT",
+        "move_pct": -1.08,
         "passed": 12,
         "total_checks": 13,
         "failed": [
-          "close position"
+          "bar majority"
         ],
-        "entry": 2513.9,
-        "sl": 2488.76,
-        "t1": 2564.18,
+        "entry": 409.0,
+        "sl": 413.09,
+        "t1": 400.82,
         "is_pick": false,
         "rank": 1
       },
       {
-        "stock": "BHARTIARTL",
+        "stock": "ZEEL",
         "side": "SHORT",
-        "move_pct": -1.91,
-        "passed": 12,
+        "move_pct": -2.65,
+        "passed": 11,
         "total_checks": 13,
         "failed": [
+          "move under 2.5%",
           "RSI zone"
         ],
-        "entry": 1951.0,
-        "sl": 1970.51,
-        "t1": 1911.98,
+        "entry": 57.73,
+        "sl": 58.31,
+        "t1": 56.58,
         "is_pick": false,
         "rank": 2
       },
       {
-        "stock": "SUPREMEIND",
+        "stock": "SAIL",
         "side": "SHORT",
-        "move_pct": -1.67,
-        "passed": 12,
+        "move_pct": -2.06,
+        "passed": 11,
         "total_checks": 13,
         "failed": [
-          "volume surge"
+          "volume surge",
+          "RSI zone"
         ],
-        "entry": 2906.7,
-        "sl": 2935.77,
-        "t1": 2848.57,
+        "entry": 149.8,
+        "sl": 151.3,
+        "t1": 146.8,
         "is_pick": false,
         "rank": 3
       }
     ],
     "data_source": "yahoo"
-  },
-  "angel": {
-    "date": "2026-12-24",
-    "status": "no_trade",
-    "scanned_count": 20,
-    "picks": [
-      {
-        "stock": "MUTHOOTFIN",
-        "side": "LONG",
-        "move_pct": 2.61,
-        "passed": 11,
-        "total_checks": 13,
-        "failed": [
-          "move under 2.5%",
-          "close position"
-        ],
-        "entry": 2513.6,
-        "sl": 2488.46,
-        "t1": 2563.87,
-        "is_pick": false,
-        "rank": 1
-      },
-      {
-        "stock": "BIOCON",
-        "side": "SHORT",
-        "move_pct": -1.68,
-        "passed": 11,
-        "total_checks": 13,
-        "failed": [
-          "volume surge",
-          "range expansion"
-        ],
-        "entry": 420.3,
-        "sl": 424.5,
-        "t1": 411.89,
-        "is_pick": false,
-        "rank": 2
-      },
-      {
-        "stock": "WIPRO",
-        "side": "SHORT",
-        "move_pct": -1.13,
-        "passed": 11,
-        "total_checks": 13,
-        "failed": [
-          "volume surge",
-          "range expansion"
-        ],
-        "entry": 184.95,
-        "sl": 186.8,
-        "t1": 181.25,
-        "is_pick": false,
-        "rank": 3
-      }
-    ],
-    "data_source": "angelone"
   }
 }
