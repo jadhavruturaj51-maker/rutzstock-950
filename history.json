@@ -1072,6 +1072,110 @@
         ],
         "data_source": "yahoo"
       }
+    },
+    {
+      "date": "2026-12-29",
+      "status": "no_trade",
+      "picks": [
+        {
+          "stock": "VEDL",
+          "side": "LONG",
+          "move_pct": 1.31,
+          "passed": 12,
+          "total_checks": 13,
+          "failed": [
+            "volume surge"
+          ],
+          "entry": 224.89,
+          "sl": 222.64,
+          "t1": 229.39,
+          "is_pick": false,
+          "rank": 1
+        },
+        {
+          "stock": "IRCTC",
+          "side": "LONG",
+          "move_pct": 1.11,
+          "passed": 12,
+          "total_checks": 13,
+          "failed": [
+            "volume surge"
+          ],
+          "entry": 428.1,
+          "sl": 423.82,
+          "t1": 436.66,
+          "is_pick": false,
+          "rank": 2
+        },
+        {
+          "stock": "POLICYBZR",
+          "side": "LONG",
+          "move_pct": 1.1,
+          "passed": 12,
+          "total_checks": 13,
+          "failed": [
+            "volume surge"
+          ],
+          "entry": 1251.5,
+          "sl": 1238.98,
+          "t1": 1276.53,
+          "is_pick": false,
+          "rank": 3
+        }
+      ],
+      "yahoo": {
+        "date": "2026-12-29",
+        "status": "no_trade",
+        "scanned_count": 197,
+        "picks": [
+          {
+            "stock": "VEDL",
+            "side": "LONG",
+            "move_pct": 1.31,
+            "passed": 12,
+            "total_checks": 13,
+            "failed": [
+              "volume surge"
+            ],
+            "entry": 224.89,
+            "sl": 222.64,
+            "t1": 229.39,
+            "is_pick": false,
+            "rank": 1
+          },
+          {
+            "stock": "IRCTC",
+            "side": "LONG",
+            "move_pct": 1.11,
+            "passed": 12,
+            "total_checks": 13,
+            "failed": [
+              "volume surge"
+            ],
+            "entry": 428.1,
+            "sl": 423.82,
+            "t1": 436.66,
+            "is_pick": false,
+            "rank": 2
+          },
+          {
+            "stock": "POLICYBZR",
+            "side": "LONG",
+            "move_pct": 1.1,
+            "passed": 12,
+            "total_checks": 13,
+            "failed": [
+              "volume surge"
+            ],
+            "entry": 1251.5,
+            "sl": 1238.98,
+            "t1": 1276.53,
+            "is_pick": false,
+            "rank": 3
+          }
+        ],
+        "data_source": "yahoo"
+      }
     }
   ]
 }
