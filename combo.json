@@ -1,1 +1,53 @@
-{"days":[]}
+{
+  "days": [
+    {
+      "date": "2026-12-29",
+      "a_total": -5450,
+      "b_total": -5450,
+      "trades": [
+        {
+          "stock": "VEDL",
+          "side": "LONG",
+          "a": {
+            "pnl": -2650,
+            "reason": "SL",
+            "ret_pct": -0.5
+          },
+          "b": {
+            "pnl": -2650,
+            "reason": "SL",
+            "ret_pct": -0.5
+          }
+        },
+        {
+          "stock": "IRCTC",
+          "side": "LONG",
+          "a": {
+            "pnl": -2650,
+            "reason": "SL",
+            "ret_pct": -0.5
+          },
+          "b": {
+            "pnl": -2650,
+            "reason": "SL",
+            "ret_pct": -0.5
+          }
+        },
+        {
+          "stock": "POLICYBZR",
+          "side": "LONG",
+          "a": {
+            "pnl": -150,
+            "reason": "CTC",
+            "ret_pct": 0.0
+          },
+          "b": {
+            "pnl": -150,
+            "reason": "CTC",
+            "ret_pct": 0.0
+          }
+        }
+      ]
+    }
+  ]
+}
