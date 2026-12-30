@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-29",
+  "date": "2026-12-30",
   "status": "no_trade",
-  "snapshot": "2026-12-29 09:51 IST",
-  "generated_at": "2026-12-29 09:51 IST",
-  "scanned_count": 197,
+  "snapshot": "2026-12-30 09:51 IST",
+  "generated_at": "2026-12-30 09:51 IST",
+  "scanned_count": 196,
   "universe_count": 197,
   "data_source": "yahoo",
   "checks": [
@@ -23,98 +23,98 @@
   ],
   "picks": [
     {
-      "stock": "VEDL",
+      "stock": "INDIGO",
       "side": "LONG",
-      "move_pct": 1.31,
+      "move_pct": 2.42,
       "passed": 12,
       "total_checks": 13,
       "failed": [
-        "volume surge"
+        "RSI zone"
       ],
-      "entry": 224.89,
-      "sl": 222.64,
-      "t1": 229.39,
+      "entry": 5438.0,
+      "sl": 5383.62,
+      "t1": 5546.76,
       "is_pick": false,
       "rank": 1
     },
     {
-      "stock": "IRCTC",
+      "stock": "ULTRACEMCO",
       "side": "LONG",
-      "move_pct": 1.11,
+      "move_pct": 1.73,
       "passed": 12,
       "total_checks": 13,
       "failed": [
         "volume surge"
       ],
-      "entry": 428.1,
-      "sl": 423.82,
-      "t1": 436.66,
+      "entry": 11860.0,
+      "sl": 11741.4,
+      "t1": 12097.2,
       "is_pick": false,
       "rank": 2
     },
     {
-      "stock": "POLICYBZR",
+      "stock": "COALINDIA",
       "side": "LONG",
-      "move_pct": 1.1,
+      "move_pct": 1.35,
       "passed": 12,
       "total_checks": 13,
       "failed": [
-        "volume surge"
+        "RSI zone"
       ],
-      "entry": 1251.5,
-      "sl": 1238.98,
-      "t1": 1276.53,
+      "entry": 387.05,
+      "sl": 383.18,
+      "t1": 394.79,
       "is_pick": false,
       "rank": 3
     }
   ],
   "yahoo": {
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "status": "no_trade",
-    "scanned_count": 197,
+    "scanned_count": 196,
     "picks": [
       {
-        "stock": "VEDL",
+        "stock": "INDIGO",
         "side": "LONG",
-        "move_pct": 1.31,
+        "move_pct": 2.42,
         "passed": 12,
         "total_checks": 13,
         "failed": [
-          "volume surge"
+          "RSI zone"
         ],
-        "entry": 224.89,
-        "sl": 222.64,
-        "t1": 229.39,
+        "entry": 5438.0,
+        "sl": 5383.62,
+        "t1": 5546.76,
         "is_pick": false,
         "rank": 1
       },
       {
-        "stock": "IRCTC",
+        "stock": "ULTRACEMCO",
         "side": "LONG",
-        "move_pct": 1.11,
+        "move_pct": 1.73,
         "passed": 12,
         "total_checks": 13,
         "failed": [
           "volume surge"
         ],
-        "entry": 428.1,
-        "sl": 423.82,
-        "t1": 436.66,
+        "entry": 11860.0,
+        "sl": 11741.4,
+        "t1": 12097.2,
         "is_pick": false,
         "rank": 2
       },
       {
-        "stock": "POLICYBZR",
+        "stock": "COALINDIA",
         "side": "LONG",
-        "move_pct": 1.1,
+        "move_pct": 1.35,
         "passed": 12,
         "total_checks": 13,
         "failed": [
-          "volume surge"
+          "RSI zone"
         ],
-        "entry": 1251.5,
-        "sl": 1238.98,
-        "t1": 1276.53,
+        "entry": 387.05,
+        "sl": 383.18,
+        "t1": 394.79,
         "is_pick": false,
         "rank": 3
       }

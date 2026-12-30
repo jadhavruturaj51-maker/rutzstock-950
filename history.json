@@ -1176,6 +1176,110 @@
         ],
         "data_source": "yahoo"
       }
+    },
+    {
+      "date": "2026-12-30",
+      "status": "no_trade",
+      "picks": [
+        {
+          "stock": "INDIGO",
+          "side": "LONG",
+          "move_pct": 2.42,
+          "passed": 12,
+          "total_checks": 13,
+          "failed": [
+            "RSI zone"
+          ],
+          "entry": 5438.0,
+          "sl": 5383.62,
+          "t1": 5546.76,
+          "is_pick": false,
+          "rank": 1
+        },
+        {
+          "stock": "ULTRACEMCO",
+          "side": "LONG",
+          "move_pct": 1.73,
+          "passed": 12,
+          "total_checks": 13,
+          "failed": [
+            "volume surge"
+          ],
+          "entry": 11860.0,
+          "sl": 11741.4,
+          "t1": 12097.2,
+          "is_pick": false,
+          "rank": 2
+        },
+        {
+          "stock": "COALINDIA",
+          "side": "LONG",
+          "move_pct": 1.35,
+          "passed": 12,
+          "total_checks": 13,
+          "failed": [
+            "RSI zone"
+          ],
+          "entry": 387.05,
+          "sl": 383.18,
+          "t1": 394.79,
+          "is_pick": false,
+          "rank": 3
+        }
+      ],
+      "yahoo": {
+        "date": "2026-12-30",
+        "status": "no_trade",
+        "scanned_count": 196,
+        "picks": [
+          {
+            "stock": "INDIGO",
+            "side": "LONG",
+            "move_pct": 2.42,
+            "passed": 12,
+            "total_checks": 13,
+            "failed": [
+              "RSI zone"
+            ],
+            "entry": 5438.0,
+            "sl": 5383.62,
+            "t1": 5546.76,
+            "is_pick": false,
+            "rank": 1
+          },
+          {
+            "stock": "ULTRACEMCO",
+            "side": "LONG",
+            "move_pct": 1.73,
+            "passed": 12,
+            "total_checks": 13,
+            "failed": [
+              "volume surge"
+            ],
+            "entry": 11860.0,
+            "sl": 11741.4,
+            "t1": 12097.2,
+            "is_pick": false,
+            "rank": 2
+          },
+          {
+            "stock": "COALINDIA",
+            "side": "LONG",
+            "move_pct": 1.35,
+            "passed": 12,
+            "total_checks": 13,
+            "failed": [
+              "RSI zone"
+            ],
+            "entry": 387.05,
+            "sl": 383.18,
+            "t1": 394.79,
+            "is_pick": false,
+            "rank": 3
+          }
+        ],
+        "data_source": "yahoo"
+      }
     }
   ]
 }
