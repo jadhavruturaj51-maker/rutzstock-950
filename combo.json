@@ -48,6 +48,55 @@
           }
         }
       ]
+    },
+    {
+      "date": "2026-12-30",
+      "a_total": -7950,
+      "b_total": -7950,
+      "trades": [
+        {
+          "stock": "INDIGO",
+          "side": "LONG",
+          "a": {
+            "pnl": -2650,
+            "reason": "SL",
+            "ret_pct": -0.5
+          },
+          "b": {
+            "pnl": -2650,
+            "reason": "SL",
+            "ret_pct": -0.5
+          }
+        },
+        {
+          "stock": "ULTRACEMCO",
+          "side": "LONG",
+          "a": {
+            "pnl": -2650,
+            "reason": "SL",
+            "ret_pct": -0.5
+          },
+          "b": {
+            "pnl": -2650,
+            "reason": "SL",
+            "ret_pct": -0.5
+          }
+        },
+        {
+          "stock": "COALINDIA",
+          "side": "LONG",
+          "a": {
+            "pnl": -2650,
+            "reason": "SL",
+            "ret_pct": -0.5
+          },
+          "b": {
+            "pnl": -2650,
+            "reason": "SL",
+            "ret_pct": -0.5
+          }
+        }
+      ]
     }
   ]
 }
