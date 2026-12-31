@@ -1280,6 +1280,116 @@
         ],
         "data_source": "yahoo"
       }
+    },
+    {
+      "date": "2026-12-31",
+      "status": "no_trade",
+      "picks": [
+        {
+          "stock": "COROMANDEL",
+          "side": "SHORT",
+          "move_pct": -2.24,
+          "passed": 11,
+          "total_checks": 13,
+          "failed": [
+            "volume surge",
+            "range expansion"
+          ],
+          "entry": 1954.7,
+          "sl": 1974.25,
+          "t1": 1915.61,
+          "is_pick": false,
+          "rank": 1
+        },
+        {
+          "stock": "AUROPHARMA",
+          "side": "SHORT",
+          "move_pct": -1.58,
+          "passed": 11,
+          "total_checks": 13,
+          "failed": [
+            "volume surge",
+            "RSI zone"
+          ],
+          "entry": 1915.3,
+          "sl": 1934.45,
+          "t1": 1876.99,
+          "is_pick": false,
+          "rank": 2
+        },
+        {
+          "stock": "ZOMATO",
+          "side": "SHORT",
+          "move_pct": -1.33,
+          "passed": 11,
+          "total_checks": 13,
+          "failed": [
+            "volume surge",
+            "RSI zone"
+          ],
+          "entry": 407.3,
+          "sl": 411.37,
+          "t1": 399.15,
+          "is_pick": false,
+          "rank": 3
+        }
+      ],
+      "yahoo": {
+        "date": "2026-12-31",
+        "status": "no_trade",
+        "scanned_count": 195,
+        "picks": [
+          {
+            "stock": "COROMANDEL",
+            "side": "SHORT",
+            "move_pct": -2.24,
+            "passed": 11,
+            "total_checks": 13,
+            "failed": [
+              "volume surge",
+              "range expansion"
+            ],
+            "entry": 1954.7,
+            "sl": 1974.25,
+            "t1": 1915.61,
+            "is_pick": false,
+            "rank": 1
+          },
+          {
+            "stock": "AUROPHARMA",
+            "side": "SHORT",
+            "move_pct": -1.58,
+            "passed": 11,
+            "total_checks": 13,
+            "failed": [
+              "volume surge",
+              "RSI zone"
+            ],
+            "entry": 1915.3,
+            "sl": 1934.45,
+            "t1": 1876.99,
+            "is_pick": false,
+            "rank": 2
+          },
+          {
+            "stock": "ZOMATO",
+            "side": "SHORT",
+            "move_pct": -1.33,
+            "passed": 11,
+            "total_checks": 13,
+            "failed": [
+              "volume surge",
+              "RSI zone"
+            ],
+            "entry": 407.3,
+            "sl": 411.37,
+            "t1": 399.15,
+            "is_pick": false,
+            "rank": 3
+          }
+        ],
+        "data_source": "yahoo"
+      }
     }
   ]
 }
