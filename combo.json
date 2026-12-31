@@ -97,6 +97,55 @@
           }
         }
       ]
+    },
+    {
+      "date": "2026-12-31",
+      "a_total": 490,
+      "b_total": -4386,
+      "trades": [
+        {
+          "stock": "COROMANDEL",
+          "side": "SHORT",
+          "a": {
+            "pnl": -150,
+            "reason": "CTC",
+            "ret_pct": 0.0
+          },
+          "b": {
+            "pnl": -150,
+            "reason": "CTC",
+            "ret_pct": 0.0
+          }
+        },
+        {
+          "stock": "AUROPHARMA",
+          "side": "SHORT",
+          "a": {
+            "pnl": 790,
+            "reason": "12:45",
+            "ret_pct": 0.19
+          },
+          "b": {
+            "pnl": -1586,
+            "reason": "15:15",
+            "ret_pct": -0.29
+          }
+        },
+        {
+          "stock": "ZOMATO",
+          "side": "SHORT",
+          "a": {
+            "pnl": -150,
+            "reason": "CTC",
+            "ret_pct": 0.0
+          },
+          "b": {
+            "pnl": -2650,
+            "reason": "SL",
+            "ret_pct": -0.5
+          }
+        }
+      ]
     }
   ]
 }
