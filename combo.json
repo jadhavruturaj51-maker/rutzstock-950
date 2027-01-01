@@ -146,6 +146,55 @@
           }
         }
       ]
+    },
+    {
+      "date": "2027-01-01",
+      "a_total": 17723,
+      "b_total": 18577,
+      "trades": [
+        {
+          "stock": "MCX",
+          "side": "LONG",
+          "a": {
+            "pnl": -150,
+            "reason": "CTC",
+            "ret_pct": 0.0
+          },
+          "b": {
+            "pnl": 1455,
+            "reason": "15:15",
+            "ret_pct": 0.32
+          }
+        },
+        {
+          "stock": "APLAPOLLO",
+          "side": "SHORT",
+          "a": {
+            "pnl": -150,
+            "reason": "CTC",
+            "ret_pct": 0.0
+          },
+          "b": {
+            "pnl": 2272,
+            "reason": "15:15",
+            "ret_pct": 0.48
+          }
+        },
+        {
+          "stock": "DELHIVERY",
+          "side": "SHORT",
+          "a": {
+            "pnl": 18023,
+            "reason": "12:45",
+            "ret_pct": 3.63
+          },
+          "b": {
+            "pnl": 14850,
+            "reason": "TARGET",
+            "ret_pct": 3.0
+          }
+        }
+      ]
     }
   ]
 }
