@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "status": "no_trade",
-  "snapshot": "2026-12-31 09:51 IST",
-  "generated_at": "2026-12-31 09:51 IST",
-  "scanned_count": 195,
+  "snapshot": "2027-01-01 09:51 IST",
+  "generated_at": "2027-01-01 09:51 IST",
+  "scanned_count": 194,
   "universe_count": 197,
   "data_source": "yahoo",
   "checks": [
@@ -23,104 +23,112 @@
   ],
   "picks": [
     {
-      "stock": "COROMANDEL",
-      "side": "SHORT",
-      "move_pct": -2.24,
-      "passed": 11,
+      "stock": "MCX",
+      "side": "LONG",
+      "move_pct": 3.91,
+      "passed": 10,
       "total_checks": 13,
       "failed": [
-        "volume surge",
-        "range expansion"
+        "move under 2.5%",
+        "gap agrees",
+        "RSI zone"
       ],
-      "entry": 1954.7,
-      "sl": 1974.25,
-      "t1": 1915.61,
+      "entry": 4042.4,
+      "sl": 4001.98,
+      "t1": 4123.25,
       "is_pick": false,
       "rank": 1
     },
     {
-      "stock": "AUROPHARMA",
+      "stock": "APLAPOLLO",
       "side": "SHORT",
-      "move_pct": -1.58,
-      "passed": 11,
+      "move_pct": -1.3,
+      "passed": 10,
       "total_checks": 13,
       "failed": [
         "volume surge",
-        "RSI zone"
+        "prev day break",
+        "range expansion"
       ],
-      "entry": 1915.3,
-      "sl": 1934.45,
-      "t1": 1876.99,
+      "entry": 1552.6,
+      "sl": 1568.13,
+      "t1": 1521.55,
       "is_pick": false,
       "rank": 2
     },
     {
-      "stock": "ZOMATO",
+      "stock": "DELHIVERY",
       "side": "SHORT",
-      "move_pct": -1.33,
-      "passed": 11,
+      "move_pct": -2.66,
+      "passed": 9,
       "total_checks": 13,
       "failed": [
-        "volume surge",
-        "RSI zone"
+        "move under 2.5%",
+        "RSI zone",
+        "close position",
+        "bar majority"
       ],
-      "entry": 407.3,
-      "sl": 411.37,
-      "t1": 399.15,
+      "entry": 450.7,
+      "sl": 455.21,
+      "t1": 441.69,
       "is_pick": false,
       "rank": 3
     }
   ],
   "yahoo": {
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "status": "no_trade",
-    "scanned_count": 195,
+    "scanned_count": 194,
     "picks": [
       {
-        "stock": "COROMANDEL",
-        "side": "SHORT",
-        "move_pct": -2.24,
-        "passed": 11,
+        "stock": "MCX",
+        "side": "LONG",
+        "move_pct": 3.91,
+        "passed": 10,
         "total_checks": 13,
         "failed": [
-          "volume surge",
-          "range expansion"
+          "move under 2.5%",
+          "gap agrees",
+          "RSI zone"
         ],
-        "entry": 1954.7,
-        "sl": 1974.25,
-        "t1": 1915.61,
+        "entry": 4042.4,
+        "sl": 4001.98,
+        "t1": 4123.25,
         "is_pick": false,
         "rank": 1
       },
       {
-        "stock": "AUROPHARMA",
+        "stock": "APLAPOLLO",
         "side": "SHORT",
-        "move_pct": -1.58,
-        "passed": 11,
+        "move_pct": -1.3,
+        "passed": 10,
         "total_checks": 13,
         "failed": [
           "volume surge",
-          "RSI zone"
+          "prev day break",
+          "range expansion"
         ],
-        "entry": 1915.3,
-        "sl": 1934.45,
-        "t1": 1876.99,
+        "entry": 1552.6,
+        "sl": 1568.13,
+        "t1": 1521.55,
         "is_pick": false,
         "rank": 2
       },
       {
-        "stock": "ZOMATO",
+        "stock": "DELHIVERY",
         "side": "SHORT",
-        "move_pct": -1.33,
-        "passed": 11,
+        "move_pct": -2.66,
+        "passed": 9,
         "total_checks": 13,
         "failed": [
-          "volume surge",
-          "RSI zone"
+          "move under 2.5%",
+          "RSI zone",
+          "close position",
+          "bar majority"
         ],
-        "entry": 407.3,
-        "sl": 411.37,
-        "t1": 399.15,
+        "entry": 450.7,
+        "sl": 455.21,
+        "t1": 441.69,
         "is_pick": false,
         "rank": 3
       }

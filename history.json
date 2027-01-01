@@ -1390,6 +1390,124 @@
         ],
         "data_source": "yahoo"
       }
+    },
+    {
+      "date": "2027-01-01",
+      "status": "no_trade",
+      "picks": [
+        {
+          "stock": "MCX",
+          "side": "LONG",
+          "move_pct": 3.91,
+          "passed": 10,
+          "total_checks": 13,
+          "failed": [
+            "move under 2.5%",
+            "gap agrees",
+            "RSI zone"
+          ],
+          "entry": 4042.4,
+          "sl": 4001.98,
+          "t1": 4123.25,
+          "is_pick": false,
+          "rank": 1
+        },
+        {
+          "stock": "APLAPOLLO",
+          "side": "SHORT",
+          "move_pct": -1.3,
+          "passed": 10,
+          "total_checks": 13,
+          "failed": [
+            "volume surge",
+            "prev day break",
+            "range expansion"
+          ],
+          "entry": 1552.6,
+          "sl": 1568.13,
+          "t1": 1521.55,
+          "is_pick": false,
+          "rank": 2
+        },
+        {
+          "stock": "DELHIVERY",
+          "side": "SHORT",
+          "move_pct": -2.66,
+          "passed": 9,
+          "total_checks": 13,
+          "failed": [
+            "move under 2.5%",
+            "RSI zone",
+            "close position",
+            "bar majority"
+          ],
+          "entry": 450.7,
+          "sl": 455.21,
+          "t1": 441.69,
+          "is_pick": false,
+          "rank": 3
+        }
+      ],
+      "yahoo": {
+        "date": "2027-01-01",
+        "status": "no_trade",
+        "scanned_count": 194,
+        "picks": [
+          {
+            "stock": "MCX",
+            "side": "LONG",
+            "move_pct": 3.91,
+            "passed": 10,
+            "total_checks": 13,
+            "failed": [
+              "move under 2.5%",
+              "gap agrees",
+              "RSI zone"
+            ],
+            "entry": 4042.4,
+            "sl": 4001.98,
+            "t1": 4123.25,
+            "is_pick": false,
+            "rank": 1
+          },
+          {
+            "stock": "APLAPOLLO",
+            "side": "SHORT",
+            "move_pct": -1.3,
+            "passed": 10,
+            "total_checks": 13,
+            "failed": [
+              "volume surge",
+              "prev day break",
+              "range expansion"
+            ],
+            "entry": 1552.6,
+            "sl": 1568.13,
+            "t1": 1521.55,
+            "is_pick": false,
+            "rank": 2
+          },
+          {
+            "stock": "DELHIVERY",
+            "side": "SHORT",
+            "move_pct": -2.66,
+            "passed": 9,
+            "total_checks": 13,
+            "failed": [
+              "move under 2.5%",
+              "RSI zone",
+              "close position",
+              "bar majority"
+            ],
+            "entry": 450.7,
+            "sl": 455.21,
+            "t1": 441.69,
+            "is_pick": false,
+            "rank": 3
+          }
+        ],
+        "data_source": "yahoo"
+      }
     }
   ]
 }
